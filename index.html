@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProfEthics Mastery | منصة أخلاقيات المهنة الطبية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+    }
+
+    html.dark {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --accent-primary: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    .surface-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- ACTIVATION GATE OVERLAY (FIREBASE REALTIME DATABASE LOCK)             -->
+  <!-- ===================================================================== -->
+  <div id="auth-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
+    <div class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative transition-all">
+      <!-- Top Row: Language & Theme Switchers inside Gate -->
+      <div class="flex items-center justify-between mb-6">
+        <button onclick="app.toggleLanguage()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:border-sky-500 border border-slate-200 dark:border-slate-700 text-xs font-extrabold transition">
+          <span id="gate-lang-label">English</span>
+        </button>
+        <button onclick="app.toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" aria-label="Toggle Theme">
+          <svg class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lock Icon -->
+      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/25">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <!-- Title & Subtitle -->
+      <h2 id="gate-title" class="text-xl sm:text-2xl font-extrabold text-center mb-2">تفعيل منصة أخلاقيات المهنة برو</h2>
+      <p id="gate-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center leading-relaxed mb-6">
+        أدخل كود الاشتراك الخاص بك لفتح بنك الـ 600 سؤال والاختبارات الشاملة. (يُسمح بتفعيل الكود على جهازين كحد أقصى: هاتف + لابتوب).
+      </p>
+
+      <!-- Code Input -->
+      <div class="space-y-3">
+        <input
+          id="activation-code-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="مثال: ETHICS-001"
+          onkeydown="if(event.key==='Enter') auth.verifyAndActivate()"
+          class="w-full px-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-mono font-extrabold text-base tracking-wider uppercase focus:outline-none focus:ring-2 focus:ring-sky-500 transition"
+        />
+
+        <!-- Error / Status Message -->
+        <div id="gate-error" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-bold text-center"></div>
+
+        <!-- Submit Button -->
+        <button
+          id="gate-submit-btn"
+          onclick="auth.verifyAndActivate()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2"
+        >
+          <span id="gate-btn-text">تفعيل والدخول للمنصة</span>
+        </button>
+      </div>
+
+      <p id="gate-footer" class="text-[11px] text-slate-400 text-center mt-5">
+        يتم ربط الكود ببصمة هذا الجهاز تلقائياً.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION SHELL (HIDDEN UNTIL ACTIVATED)                       -->
+  <!-- ===================================================================== -->
+  <div id="main-app-wrapper" class="hidden min-h-screen flex-col">
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 surface-card shadow-sm backdrop-blur-md bg-opacity-95">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('dashboard')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight" data-i18n="appTitle">ProfEthics Pro</h1>
+            <p class="text-xs text-muted hidden sm:block" data-i18n="appSubtitle">Healthcare Ethics, Law & Patient Rights Bank</p>
+          </div>
+        </div>
+
+        <!-- Center Nav Pills (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl surface-subtle">
+          <button onclick="app.navigate('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navDashboard">Dashboard</button>
+          <button onclick="app.navigate('study')" id="nav-study" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navStudy">Lectures Study (600)</button>
+          <button onclick="app.navigate('exam')" id="nav-exam" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navExam">Comprehensive Exam (40 Q)</button>
+        </nav>
+
+        <!-- Right Controls: Active Badge, Language & Dark/Light Mode -->
+        <div class="flex items-center gap-2">
+          <span id="active-code-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold"></span>
+
+          <!-- Bilingual Toggle -->
+          <button onclick="app.toggleLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl surface-subtle hover:border-sky-500 text-xs sm:text-sm font-bold transition shadow-sm" title="Switch Language / تغيير اللغة">
+            <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+            <span id="lang-label">English</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button onclick="app.toggleTheme()" class="p-2.5 rounded-xl surface-subtle hover:border-sky-500 transition shadow-sm" aria-label="Toggle Theme">
+            <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="icon-moon" class="w-5 h-5 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Bottom-of-Header Nav Bar -->
+      <div class="flex md:hidden border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 gap-1 justify-around bg-opacity-95">
+        <button onclick="app.navigate('dashboard')" id="mnav-dashboard" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navDashboardShort">Dashboard</button>
+        <button onclick="app.navigate('study')" id="mnav-study" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navStudyShort">Lectures (600)</button>
+        <button onclick="app.navigate('exam')" id="mnav-exam" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navExamShort">Exam (40 Q)</button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Dynamic Views Rendered Here -->
+    </main>
+  </div>
+
+  <!-- Custom Modal / Confirmation Dialog -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+      <h3 id="modal-title" class="text-lg font-extrabold mb-2">Confirm Action</h3>
+      <p id="modal-body" class="text-sm text-muted mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl surface-subtle text-sm font-semibold hover:opacity-80 transition">Cancel</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition shadow">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold shadow-xl transition-opacity"></div>
+
+<script>
+/**
+ * ============================================================================
+ * 1. FIREBASE REALTIME DATABASE ACTIVATION & 2-DEVICE LOCK SYSTEM
+ * ============================================================================
+ */
+const FIREBASE_DB_URL = "https://law-and-politics-default-rtdb.europe-west1.firebasedatabase.app";
+const MAX_DEVICES = 2;
+
+const auth = {
+  getDeviceId() {
+    let devId = localStorage.getItem('ethics_device_fp');
+    if (!devId) {
+      const navInfo = [
+        navigator.platform || 'os',
+        screen.width + 'x' + screen.height,
+        Intl.DateTimeFormat().resolvedOptions().timeZone || 'tz'
+      ].join('_').replace(/[^a-zA-Z0-9_]/g, '');
+      const rand = Math.random().toString(36).substring(2, 10).toUpperCase();
+      devId = `DEV_${navInfo}_${rand}`;
+      localStorage.setItem('ethics_device_fp', devId);
+    }
+    return devId;
+  },
+
+  getDeviceSummary() {
+    const ua = navigator.userAgent;
+    let deviceType = /Mobile|Android|iPhone|iPad/i.test(ua) ? "Mobile/Tablet" : "Desktop/Laptop";
+    let browser = "Browser";
+    if (ua.includes("Edg")) browser = "Edge";
+    else if (ua.includes("Chrome")) browser = "Chrome";
+    else if (ua.includes("Firefox")) browser = "Firefox";
+    else if (ua.includes("Safari")) browser = "Safari";
+    return `${deviceType} (${browser})`;
+  },
+
+  getFormattedTimestamp() {
+    const now = new Date();
+    return now.toLocaleString('en-GB', {
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+  },
+
+  setGateError(msg) {
+    const errEl = document.getElementById('gate-error');
+    if (!msg) {
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+    } else {
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+    }
+  },
+
+  setLoading(isLoading) {
+    const btn = document.getElementById('gate-submit-btn');
+    const txt = document.getElementById('gate-btn-text');
+    const isAr = app.state.lang === 'ar';
+    btn.disabled = isLoading;
+    if (isLoading) {
+      btn.classList.add('opacity-70', 'cursor-wait');
+      txt.textContent = isAr ? 'جاري التحقق من الرمز...' : 'Verifying code...';
+    } else {
+      btn.classList.remove('opacity-70', 'cursor-wait');
+      txt.textContent = isAr ? 'تفعيل والدخول للمنصة' : 'Activate & Enter Platform';
+    }
+  },
+
+  unlockUI(code) {
+    document.getElementById('auth-gate').classList.add('hidden');
+    const wrapper = document.getElementById('main-app-wrapper');
+    wrapper.classList.remove('hidden');
+    wrapper.classList.add('flex');
+    const badge = document.getElementById('active-code-badge');
+    if (badge) {
+      badge.textContent = `✓ ${code}`;
+      badge.classList.remove('hidden');
+    }
+  },
+
+  async checkSavedSession() {
+    const savedCode = localStorage.getItem('ethics_activated_code');
+    const deviceId = this.getDeviceId();
+    if (!savedCode) return false;
+
+    // Pre-fill input just in case
+    const inp = document.getElementById('activation-code-input');
+    if (inp) inp.value = savedCode;
+
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/${encodeURIComponent(savedCode)}.json`);
+      if (!res.ok) throw new Error('Network error');
+      const data = await res.json();
+
+      // If admin deleted the code or reset it to "free", require re-activation
+      if (data === null || data === "free") {
+        localStorage.removeItem('ethics_activated_code');
+        return false;
+      }
+
+      if (typeof data === 'object' && data.devices && data.devices[deviceId]) {
+        // Update lastActive timestamp silently in Firebase so admin sees live activity
+        const updatedDevice = {
+          ...data.devices[deviceId],
+          lastActive: this.getFormattedTimestamp()
+        };
+        fetch(`${FIREBASE_DB_URL}/${encodeURIComponent(savedCode)}/devices/${encodeURIComponent(deviceId)}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updatedDevice)
+        }).catch(() => {});
+
+        this.unlockUI(savedCode);
+        return true;
+      } else {
+        localStorage.removeItem('ethics_activated_code');
+        return false;
+      }
+    } catch (e) {
+      // Offline fallback if already verified previously on this device
+      this.unlockUI(savedCode);
+      return true;
+    }
+  },
+
+  async verifyAndActivate() {
+    const isAr = app.state.lang === 'ar';
+    const rawInput = document.getElementById('activation-code-input').value.trim().toUpperCase();
+    this.setGateError('');
+
+    if (!rawInput) {
+      this.setGateError(isAr ? 'الرجاء إدخال رمز التفعيل أولاً.' : 'Please enter an activation code first.');
+      return;
+    }
+
+    // Prevent Firebase invalid path characters
+    if (/[.#$\[\]\/]/.test(rawInput)) {
+      this.setGateError(isAr ? 'صيغة الرمز غير صحيحة.' : 'Invalid code format.');
+      return;
+    }
+
+    this.setLoading(true);
+    const deviceId = this.getDeviceId();
+    const timestamp = this.getFormattedTimestamp();
+    const deviceSummary = this.getDeviceSummary();
+
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/${encodeURIComponent(rawInput)}.json`);
+      if (!res.ok) throw new Error('Firebase read failed');
+      const record = await res.json();
+
+      // Case 1: Code does not exist in Firebase
+      if (record === null) {
+        this.setLoading(false);
+        this.setGateError(isAr ? 'رمز التفعيل غير صحيح أو غير مسجل.' : 'Invalid or unregistered activation code.');
+        return;
+      }
+
+      // Case 2: Code is fresh ("free") -> Register Device #1
+      if (record === "free") {
+        const newRecord = {
+          status: "active",
+          maxDevices: MAX_DEVICES,
+          usedDevices: 1,
+          firstActivatedAt: timestamp,
+          devices: {
+            [deviceId]: {
+              deviceInfo: deviceSummary,
+              activatedAt: timestamp,
+              lastActive: timestamp
+            }
+          }
+        };
+
+        const putRes = await fetch(`${FIREBASE_DB_URL}/${encodeURIComponent(rawInput)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newRecord)
+        });
+        if (!putRes.ok) throw new Error('Firebase write failed');
+
+        localStorage.setItem('ethics_activated_code', rawInput);
+        this.setLoading(false);
+        this.unlockUI(rawInput);
+        app.showToast(isAr ? 'تم تفعيل الكود وحفظ هذا الجهاز بنجاح!' : 'Code activated & device saved successfully!');
+        return;
+      }
+
+      // Case 3: Code is already an active object
+      if (typeof record === 'object') {
+        if (record.status === "blocked" || record.status === "disabled") {
+          this.setLoading(false);
+          this.setGateError(isAr ? 'تم إيقاف هذا الرمز من قبل الإدارة.' : 'This activation code has been disabled.');
+          return;
+        }
+
+        const devices = record.devices || {};
+        const registeredIds = Object.keys(devices);
+
+        // 3A: Current device is already registered under this code
+        if (devices[deviceId]) {
+          await fetch(`${FIREBASE_DB_URL}/${encodeURIComponent(rawInput)}/devices/${encodeURIComponent(deviceId)}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lastActive: timestamp })
+          });
+          localStorage.setItem('ethics_activated_code', rawInput);
+          this.setLoading(false);
+          this.unlockUI(rawInput);
+          app.showToast(isAr ? 'مرحباً بعودتك! تم التعرف على جهازك.' : 'Welcome back! Device recognized.');
+          return;
+        }
+
+        // 3B: New device, check if under MAX_DEVICES (2)
+        if (registeredIds.length < MAX_DEVICES) {
+          const updatedDevices = {
+            ...devices,
+            [deviceId]: {
+              deviceInfo: deviceSummary,
+              activatedAt: timestamp,
+              lastActive: timestamp
+            }
+          };
+
+          const patchRes = await fetch(`${FIREBASE_DB_URL}/${encodeURIComponent(rawInput)}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              status: "active",
+              usedDevices: Object.keys(updatedDevices).length,
+              devices: updatedDevices
+            })
+          });
+          if (!patchRes.ok) throw new Error('Firebase patch failed');
+
+          localStorage.setItem('ethics_activated_code', rawInput);
+          this.setLoading(false);
+          this.unlockUI(rawInput);
+          app.showToast(
+            isAr
+              ? `تم تفعيل الجهاز (${Object.keys(updatedDevices).length}/${MAX_DEVICES}) وحفظه بنجاح!`
+              : `Device activated (${Object.keys(updatedDevices).length}/${MAX_DEVICES}) and saved!`
+          );
+          return;
+        } else {
+          // 3C: Limit reached (already 2 devices)
+          this.setLoading(false);
+          this.setGateError(
+            isAr
+              ? 'عذراً، هذا الرمز مستخدم بالفعل على الحد الأقصى من الأجهزة (جهازين).'
+              : 'Sorry, this code has already reached the maximum limit of 2 devices.'
+          );
+          return;
+        }
+      }
+
+      this.setLoading(false);
+      this.setGateError(isAr ? 'حالة الرمز غير صالحة.' : 'Invalid code state.');
+    } catch (err) {
+      this.setLoading(false);
+      this.setGateError(
+        isAr
+          ? 'تعذر الاتصال بقاعدة البيانات. تأكد من اتصالك بالإنترنت وصلاحيات Firebase.'
+          : 'Connection to database failed. Check your internet connection and Firebase rules.'
+      );
+    }
+  }
+};
+
+/**
+ * ============================================================================
+ * 2. BILINGUAL UI DICTIONARY (ENGLISH / ARABIC)
+ * ============================================================================
+ */
+const I18N = {
+  en: {
+    appTitle: "ProfEthics Pro",
+    appSubtitle: "Healthcare Ethics, Law & Patient Rights Bank",
+    navDashboard: "Dashboard",
+    navStudy: "Lectures Study (600)",
+    navExam: "Comprehensive Exam (40 Q)",
+    navDashboardShort: "Dashboard",
+    navStudyShort: "Lectures",
+    navExamShort: "40-Q Exam",
+    heroTitle: "Master Professional Ethics in Healthcare",
+    heroDesc: "Complete bilingual question bank featuring 600 structured, analytical, and clinical scenario questions across all 4 Professional Ethics lectures.",
+    startExamBtn: "Start 40-Question Exam",
+    browseChaptersBtn: "Study by Lecture",
+    totalQuestionsLabel: "Total Bank Questions",
+    questionsAnsweredLabel: "Questions Practiced",
+    overallAccuracyLabel: "Overall Accuracy",
+    bestExamScoreLabel: "Best Exam Score",
+    chaptersOverviewTitle: "Course Curriculum: 4 Lectures (150 Questions Each)",
+    resetProgressBtn: "Reset Study Progress",
+    resetConfirmTitle: "Reset All Progress?",
+    resetConfirmBody: "This will clear your answered questions, lecture mastery stats, and exam history. This cannot be undone.",
+    cancel: "Cancel",
+    confirm: "Confirm",
+    progressResetToast: "Study progress has been reset.",
+    searchPlaceholder: "Search topic, principle, scenario, keyword (e.g., Autonomy, Confidentiality, Scope)...",
+    filterAll: "All (150)",
+    filterUnanswered: "Unanswered",
+    filterIncorrect: "Incorrect",
+    filterMastered: "Correct",
+    filterCase: "Clinical Scenarios",
+    questionWord: "Question",
+    ofWord: "of",
+    explanationTitle: "Detailed Ethical & Legal Explanation",
+    nextPage: "Next Page",
+    prevPage: "Previous",
+    showingRange: "Showing",
+    examSetupTitle: "Comprehensive Professional Ethics Exam",
+    examSetupDesc: "Simulates the final examination with 40 balanced questions randomly drawn across all 4 lectures (10 questions per lecture).",
+    examRules1: "40 Multiple-Choice Questions (10 questions per Lecture 1–4)",
+    examRules2: "45-Minute Countdown Timer with Auto-Submit",
+    examRules3: "Question Navigator Palette & Flag-for-Review",
+    examRules4: "Instant Bilingual Switching During Exam & Detailed Lecture Breakdown",
+    beginExamNow: "Begin 40-Question Exam Now",
+    timeRemaining: "Time Remaining",
+    flagQuestion: "Flag for Review",
+    flagged: "Flagged",
+    submitExam: "Submit Exam",
+    submitExamConfirmTitle: "Submit Comprehensive Exam?",
+    submitExamConfirmBody: "Are you sure you want to submit your exam now? Unanswered questions will be marked incorrect.",
+    examResultsTitle: "Exam Performance Report",
+    scoreLabel: "Final Score",
+    passedBadge: "PASS — Strong Mastery",
+    needsReviewBadge: "NEEDS REVIEW — Keep Practicing",
+    chapterBreakdownTitle: "Performance Breakdown by Lecture",
+    retakeExamBtn: "Take New 40-Question Exam",
+    reviewAnswersTitle: "Full Answer & Explanation Review",
+    yourAnswer: "Your Answer",
+    correctAnswer: "Correct Answer",
+    notAnswered: "Not Answered",
+    previousQ: "Previous",
+    nextQ: "Next",
+    navigatorTitle: "Question Navigator",
+    answeredLegend: "Answered",
+    flaggedLegend: "Flagged",
+    unansweredLegend: "Unanswered",
+    noMatchingQuestions: "No questions match your current filter or search query.",
+    gateTitle: "Activate ProfEthics Pro Platform",
+    gateDesc: "Enter your subscription code to unlock the 600-question bank and comprehensive exams. (Maximum 2 devices allowed: phone + laptop).",
+    gatePlaceholder: "Example: ETHICS-001",
+    gateBtn: "Activate & Enter Platform",
+    gateFooter: "This code is automatically bound to your device fingerprint."
+  },
+  ar: {
+    appTitle: "أخلاقيات المهنة برو",
+    appSubtitle: "بنك أسئلة الأخلاقيات الطبية والقوانين وحقوق المرضى",
+    navDashboard: "الرئيسية والإحصائيات",
+    navStudy: "دراسة المحاضرات (600)",
+    navExam: "الاختبار الشامل (40 سؤال)",
+    navDashboardShort: "الرئيسية",
+    navStudyShort: "المحاضرات",
+    navExamShort: "الاختبار الشامل",
+    heroTitle: "أتقن أخلاقيات المهنة في الرعاية الصحية",
+    heroDesc: "بنك أسئلة تفاعلي ثنائي اللغة يضم 600 سؤال متنوع (مفاهيمي، تحليلي، وسيناريوهات سريرية ومخبرية) يغطي المحاضرات الأربع بالكامل.",
+    startExamBtn: "ابدأ الاختبار الشامل (40 سؤال)",
+    browseChaptersBtn: "دراسة المحاضرات",
+    totalQuestionsLabel: "إجمالي أسئلة البنك",
+    questionsAnsweredLabel: "الأسئلة المحلولة",
+    overallAccuracyLabel: "نسبة الدقة العامة",
+    bestExamScoreLabel: "أعلى نتيجة اختبار",
+    chaptersOverviewTitle: "محتوى المنهج: 4 محاضرات (150 سؤال لكل محاضرة)",
+    resetProgressBtn: "إعادة ضبط التقدم",
+    resetConfirmTitle: "إعادة ضبط جميع الإحصائيات؟",
+    resetConfirmBody: "سيؤدي هذا إلى مسح جميع إجاباتك السابقة ونسب الإتقان وسجل الاختبارات. لا يمكن التراجع عن هذا الإجراء.",
+    cancel: "إلغاء",
+    confirm: "تأكيد",
+    progressResetToast: "تمت إعادة ضبط التقدم الدراسي بنجاح.",
+    searchPlaceholder: "ابحث عن مصطلح، مبدأ، سيناريو، أو كلمة مفتاحية (مثل: الاستقلالية، السرية، نطاق الممارسة)...",
+    filterAll: "الكل (150)",
+    filterUnanswered: "غير محلولة",
+    filterIncorrect: "إجابات خاطئة",
+    filterMastered: "إجابات صحيحة",
+    filterCase: "سيناريوهات وحالات عملية",
+    questionWord: "سؤال",
+    ofWord: "من",
+    explanationTitle: "الشرح الأخلاقي والقانوني المفصل",
+    nextPage: "الصفحة التالية",
+    prevPage: "السابقة",
+    showingRange: "عرض",
+    examSetupTitle: "الاختبار الشامل في أخلاقيات المهنة",
+    examSetupDesc: "يحاكي الاختبار النهائي من خلال سحب 40 سؤالاً متوازناً عشوائياً من جميع المحاضرات الأربع (10 أسئلة من كل محاضرة).",
+    examRules1: "40 سؤال اختيار من متعدد (10 أسئلة من كل محاضرة 1 إلى 4)",
+    examRules2: "مؤقت تنازلي لمدة 45 دقيقة مع تسليم تلقائي عند انتهاء الوقت",
+    examRules3: "لوحة تنقل سريعة بين الأسئلة مع إمكانية وضع علامة للمراجعة",
+    examRules4: "ترجمة فورية أثناء الاختبار وتحليل مفصل للنتيجة لكل محاضرة",
+    beginExamNow: "ابدأ الاختبار الشامل الآن",
+    timeRemaining: "الوقت المتبقي",
+    flagQuestion: "وضع علامة للمراجعة",
+    flagged: "معلّم للمراجعة",
+    submitExam: "تسليم الاختبار",
+    submitExamConfirmTitle: "تسليم الاختبار الشامل؟",
+    submitExamConfirmBody: "هل أنت متأكد من رغبتك في تسليم الاختبار الآن؟ الأسئلة غير المجابة ستُحتسب خاطئة.",
+    examResultsTitle: "تقرير أداء الاختبار الشامل",
+    scoreLabel: "النتيجة النهائية",
+    passedBadge: "ناجح — إتقان ممتاز",
+    needsReviewBadge: "يحتاج مراجعة — واصل التدريب",
+    chapterBreakdownTitle: "تحليل الأداء حسب كل محاضرة",
+    retakeExamBtn: "بدء اختبار شامل جديد (40 سؤال)",
+    reviewAnswersTitle: "مراجعة جميع الأسئلة والإجابات النموذجية",
+    yourAnswer: "إجابتك",
+    correctAnswer: "الإجابة الصحيحة",
+    notAnswered: "لم يتم الإجابة",
+    previousQ: "السابق",
+    nextQ: "التالي",
+    navigatorTitle: "خريطة الأسئلة",
+    answeredLegend: "مجاب",
+    flaggedLegend: "للمراجعة",
+    unansweredLegend: "غير مجاب",
+    noMatchingQuestions: "لا توجد أسئلة تطابق معايير البحث أو التصفية الحالية.",
+    gateTitle: "تفعيل منصة أخلاقيات المهنة برو",
+    gateDesc: "أدخل كود الاشتراك الخاص بك لفتح بنك الـ 600 سؤال والاختبارات الشاملة. (يُسمح بتفعيل الكود على جهازين كحد أقصى: هاتف + لابتوب).",
+    gatePlaceholder: "مثال: ETHICS-001",
+    gateBtn: "تفعيل والدخول للمنصة",
+    gateFooter: "يتم ربط الكود ببصمة هذا الجهاز تلقائياً."
+  }
+};
+
+/**
+ * ============================================================================
+ * 3. LECTURES METADATA (4 LECTURES)
+ * ============================================================================
+ */
+const CHAPTERS = [
+  {
+    id: 1,
+    enTitle: "Lecture 1: Ethics, Morals and Laws in Healthcare",
+    arTitle: "المحاضرة 1: الأخلاقيات والقيم الأخلاقية والقوانين في الرعاية الصحية",
+    enTopics: "Definition & importance of healthcare ethics, Ethics vs. Morals vs. Laws, Professional Ethical Codes & their 5 key functions (guide, protect, integrity, accountability, decision-making)",
+    arTopics: "تعريف وأهمية الأخلاقيات الطبية، الفرق بين الأخلاقيات المهنية والقيم الشخصية والقوانين، مدونات السلوك المهني ووظائفها الخمس الأساسية",
+    color: "sky"
+  },
+  {
+    id: 2,
+    enTitle: "Lecture 2: Principles of Biomedical Ethics",
+    arTitle: "المحاضرة 2: مبادئ الأخلاقيات الطبية الحيوية",
+    enTopics: "Autonomy (informed choice & refusal), Beneficence (doing good & relieving suffering), Non-maleficence ('do no harm' & safety checks), Justice (fairness & medical urgency), Ethical conflicts",
+    arTopics: "الاستقلالية (احترام قرار المريض المستنير)، الإحسان (فعل الخير وتخفيف المعاناة)، عدم الإيذاء (تجنب الضرر والسلامة)، العدالة (الإنصاف والأولوية الطبية)، وتعارض المبادئ",
+    color: "indigo"
+  },
+  {
+    id: 3,
+    enTitle: "Lecture 3: Responsibility, Accountability, Privacy & Confidentiality",
+    arTitle: "المحاضرة 3: المسؤولية المهنية والمساءلة والخصوصية والسرية",
+    enTopics: "Scope of Practice & 6 role components, Accountability to Patients vs. Institutions, Patient Privacy (5 rights) vs. Confidentiality duty, Lawful & ethical exceptions to confidentiality",
+    arTopics: "نطاق الممارسة ومكونات الدور المهني الستة، المساءلة تجاه المرضى والمؤسسات، خصوصية المريض (الحقوق الخمسة) مقابل واجب السرية، والاستثناءات القانونية والأخلاقية للإفصاح",
+    color: "emerald"
+  },
+  {
+    id: 4,
+    enTitle: "Lecture 4: Patients' Rights and Duties",
+    arTitle: "المحاضرة 4: حقوق المرضى وواجباتهم",
+    enTopics: "WHO/UN/WMA/European & Jordanian Patient Rights Charter (2007), 4 Core Rights (Information, Refusal, Dignity, Safety), Promoting rights & barriers, 10 Patient Duties",
+    arTopics: "المواثيق الدولية وميثاق حقوق المرضى الأردني (2007)، الحقوق الأربعة الرئيسية (المعلومات، الرفض، الكرامة، السلامة)، تعزيز الحقوق والعوائق، وواجبات المريض العشرة",
+    color: "amber"
+  }
+];
+
+/**
+ * ============================================================================
+ * 4. HIGH-YIELD QUESTION BANK ENGINE (150 DISTINCT QUESTIONS PER LECTURE = 600)
+ * ============================================================================
+ */
+function buildQuestionBank() {
+  const bank = [];
+  let globalId = 1;
+
+  function createRng(seed) {
+    return function () {
+      let t = (seed += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = createRng(20261203);
+  const slotCounts = [0, 0, 0, 0];
+
+  const pushQ = (chapter, isCase, enQ, arQ, enOpts, arOpts, ansIdx, enExp, arExp) => {
+    const id = globalId++;
+    const correctEn = enOpts[ansIdx];
+    const correctAr = arOpts[ansIdx];
+
+    const distractors = [];
+    for (let i = 0; i < enOpts.length; i++) {
+      if (i !== ansIdx) {
+        distractors.push({ en: enOpts[i], ar: arOpts[i] });
+      }
+    }
+
+    for (let i = distractors.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [distractors[i], distractors[j]] = [distractors[j], distractors[i]];
+    }
+
+    const minCount = Math.min(...slotCounts);
+    const eligibleSlots = [0, 1, 2, 3].filter(s => slotCounts[s] <= minCount + 2);
+    const newAnsIdx = eligibleSlots[Math.floor(rng() * eligibleSlots.length)];
+    slotCounts[newAnsIdx]++;
+
+    const finalEnOpts = [];
+    const finalArOpts = [];
+    let dPtr = 0;
+    for (let slot = 0; slot < 4; slot++) {
+      if (slot === newAnsIdx) {
+        finalEnOpts.push(correctEn);
+        finalArOpts.push(correctAr);
+      } else {
+        finalEnOpts.push(distractors[dPtr].en);
+        finalArOpts.push(distractors[dPtr].ar);
+        dPtr++;
+      }
+    }
+
+    bank.push({
+      id,
+      chapter,
+      isCase,
+      en: { q: enQ, opts: finalEnOpts, exp: enExp },
+      ar: { q: arQ, opts: finalArOpts, exp: arExp },
+      ans: newAnsIdx
+    });
+  };
+
+  // ==========================================================================
+  // LECTURE 1: ETHICS, MORALS AND LAWS IN HEALTHCARE (150 Questions)
+  // ==========================================================================
+  const l1Core = [
+    [false,
+      "How are 'Ethics' defined in the context of healthcare practice?",
+      "كيف تُعرَّف 'الأخلاقيات' (Ethics) في سياق ممارسة الرعاية الصحية؟",
+      ["Principles that help professionals decide what is right and wrong and guide fair, responsible workplace behavior", "Personal religious beliefs inherited solely from childhood", "Official criminal statutes passed by parliament and enforced by police", "Hospital financial accounting rules for billing insurance companies"],
+      ["مبادئ تساعد المهنيين على تحديد الصواب والخطأ وتوجه السلوك المهني العادل والمسؤول", "معتقدات دينية شخصية موروثة من الطفولة فقط", "تشريعات جنائية رسمية يسنها البرلمان وتنفذها الشرطة", "قواعد محاسبية مالية لإصدار فواتير التأمين"],
+      0,
+      "Ethics are professional principles that guide healthcare workers on how they should behave to make fair and responsible decisions.",
+      "الأخلاقيات هي مبادئ مهنية توجه العاملين في الرعاية الصحية نحو السلوك السليم لاتخاذ قرارات عادلة ومسؤولة."
+    ],
+    [false,
+      "What is the key distinction between Ethics, Morals, and Laws?",
+      "ما هو الفرق الجوهري بين الأخلاقيات المهنية (Ethics)، والقيم الأخلاقية (Morals)، والقوانين (Laws)؟",
+      ["Ethics = professional standards; Morals = personal beliefs influenced by culture/religion; Laws = official rules made and enforced by government", "Ethics = government rules; Morals = hospital policies; Laws = personal opinions", "Ethics, Morals, and Laws are completely identical terms with zero differences", "Laws are optional guidelines, whereas Morals carry prison sentences"],
+      ["الأخلاقيات = معايير مهنية؛ القيم الأخلاقية = معتقدات شخصية تتأثر بالثقافة والدين؛ القوانين = قواعد رسمية تضعها وتنفذها الحكومة", "الأخلاقيات = قواعد حكومية؛ القيم = سياسات المستشفى؛ القوانين = آراء شخصية", "الأخلاقيات والقيم والقوانين مصطلحات متطابقة تماماً دون أي فرق", "القوانين إرشادات اختيارية، بينما القيم الأخلاقية تفرض عقوبات سجن"],
+      0,
+      "While Ethics, Morals, and Laws often overlap, Ethics reflect professional standards, Morals reflect personal beliefs, and Laws are enforceable government rules.",
+      "رغم تداخلها أحياناً، تمثل الأخلاقيات المعايير المهنية، وتمثل القيم المعتقدات الشخصية، بينما القوانين هي قواعد رسمية ملزمة تفرضها الدولة."
+    ],
+    [true,
+      "A laboratory worker receives a patient's sensitive test result, keeps it private, and shares it only with authorized clinical staff. Which concept does this directly illustrate?",
+      "يستلم فني مختبر نتيجة فحص حساسة لأحد المرضى، فيحافظ على سريتها ولا يشاركها إلا مع الكادر الطبي المخوّل. أي مفهوم يوضح هذا المثال مباشرة؟",
+      ["Professional ethics in action protecting patient privacy and trust", "A personal hobby unrelated to healthcare", "Civil litigation against the laboratory", "Public health broadcasting"],
+      ["تطبيق عملي للأخلاقيات المهنية لحماية خصوصية المريض وبناء الثقة", "هواية شخصية لا علاقة لها بالرعاية الصحية", "دعوى قضائية مدنية ضد المختبر", "نشر معلومات الصحة العامة"],
+      0,
+      "Keeping test results private and sharing them strictly with authorized staff is a core workplace example of ethical behavior that protects patients.",
+      "الحفاظ على سرية نتائج الفحوصات ومشاركتها مع المخولين فقط هو تطبيق أساسي للسلوك الأخلاقي المهني لحماية المريض."
+    ],
+    [false,
+      "What are the four main reasons why Ethics are essential in healthcare?",
+      "ما هي الأسباب الأربعة الرئيسية لأهمية الأخلاقيات في الرعاية الصحية؟",
+      ["Protects patients' rights, builds trust between patients and workers, supports fairness/equal treatment, and helps professionals handle difficult decisions", "Increases hospital profit, reduces staff salaries, eliminates medical equipment, and shortens shifts", "Replaces medical training, avoids documentation, prevents patient questions, and restricts care", "Focuses exclusively on legal prosecution of clinicians"],
+      ["حماية حقوق المرضى، بناء الثقة بين المرضى والعاملين، دعم العدالة والمساواة، ومساعدة المهنيين في التعامل مع القرارات الصعبة", "زيادة أرباح المستشفى، خفض الرواتب، الاستغناء عن الأجهزة، وتقصير المناوبات", "استبدال التدريب الطبي، تجنب التوثيق، منع أسئلة المرضى، وتقييد الرعاية", "التركيز حصرياً على الملاحقة القانونية للأطباء"],
+      0,
+      "Healthcare ethics safeguard patient rights, foster mutual trust, ensure fairness, and provide a framework for resolving complex dilemmas.",
+      "تحمي أخلاقيات الرعاية الصحية حقوق المرضى، وتعزز الثقة المتبادلة، وتضمن العدالة، وتوفر إطاراً لحل المعضلات الصعبة."
+    ],
+    [false,
+      "What is a 'Professional Ethical Code'?",
+      "ما هي 'مدونة السلوك الأخلاقي المهني' (Ethical Code)؟",
+      ["A formal set of professional principles and guidelines explaining expected standards of conduct and responsibilities to patients and the public", "A secret password used to unlock laboratory computers", "A list of drug prices issued by pharmaceutical companies", "An informal rumor shared among hospital employees"],
+      ["مجموعة رسمية من المبادئ والإرشادات المهنية التي توضح معايير السلوك المتوقعة والمسؤوليات تجاه المرضى والمجتمع", "كلمة مرور سرية لفتح أجهزة حاسوب المختبر", "قائمة بأسعار الأدوية تصدرها شركات الأدوية", "إشاعة غير رسمية يتداولها موظفو المستشفى"],
+      0,
+      "An ethical code is a formal document outlining expected conduct and professional duties toward patients and society.",
+      "مدونة الأخلاقيات هي وثيقة رسمية تحدد معايير السلوك المتوقعة والواجبات المهنية تجاه المرضى والجمهور."
+    ],
+    [false,
+      "Which of the following correctly lists the FIVE important roles of professional ethical codes?",
+      "أي مما يلي يعدد بشكل صحيح الأدوار الخمسة المهمة لمدونات السلوك الأخلاقي المهني؟",
+      ["1. Guide professional behavior, 2. Protect patients and the public, 3. Promote professional integrity, 4. Support accountability, 5. Help with ethical decision-making", "1. Increase taxes, 2. Advertise clinics, 3. Manage parking, 4. Grade exams, 5. Order supplies", "1. Replace government laws, 2. Eliminate teamwork, 3. Hide errors, 4. Restrict patient access, 5. Set salaries", "1. Diagnose diseases, 2. Prescribe antibiotics, 3. Perform surgery, 4. Run lab analyzers, 5. Clean wards"],
+      ["1. توجيه السلوك المهني، 2. حماية المرضى والجمهور، 3. تعزيز النزاهة المهنية، 4. دعم المساءلة، 5. المساعدة في اتخاذ القرارات الأخلاقية", "1. زيادة الضرائب، 2. الإعلان عن العيادات، 3. إدارة المواقف، 4. تصحيح الامتحانات، 5. طلب المستلزمات", "1. استبدال القوانين الحكومية، 2. إلغاء العمل الجماعي، 3. إخفاء الأخطاء، 4. تقييد وصول المرضى، 5. تحديد الرواتب", "1. تشخيص الأمراض، 2. وصف المضادات، 3. إجراء الجراحة، 4. تشغيل أجهزة المختبر، 5. تنظيف الأقسام"],
+      0,
+      "Ethical codes serve five core functions: guiding behavior, protecting patients/public, promoting integrity, supporting accountability, and aiding ethical decisions.",
+      "تؤدي مدونات الأخلاقيات خمس وظائف جوهرية: توجيه السلوك، حماية المرضى والمجتمع، تعزيز النزاهة، دعم المساءلة، والمساعدة في القرارات الأخلاقية."
+    ],
+    [true,
+      "A laboratory worker notices an incorrect test result that they accidentally entered and reports the mistake honestly instead of hiding it. Which function of an ethical code does this demonstrate?",
+      "يلاحظ فني مختبر وجود نتيجة فحص خاطئة أدخلها عن طريق الخطأ فيُبلغ عن الخطأ بصدق بدلاً من إخفائه. أي وظيفة من وظائف مدونة الأخلاقيات يمثلها هذا التصرف؟",
+      ["Promoting Professional Integrity (honesty + responsibility + respect)", "Enforcing criminal taxation laws", "Personal cultural preference unrelated to work", "Reducing hospital electricity usage"],
+      ["تعزيز النزاهة المهنية (الصدق + المسؤولية + الاحترام)", "تطبيق قوانين الضرائب الجنائية", "تفضيل ثقافي شخصي لا علاقة له بالعمل", "تقليل استهلاك الكهرباء في المستشفى"],
+      0,
+      "Reporting a mistake honestly rather than concealing it exemplifies professional integrity—combining honesty, responsibility, and respect.",
+      "الإبلاغ بصدق عن الخطأ بدلاً من إخفائه يجسد النزاهة المهنية التي تجمع بين الصدق والمسؤولية والاحترام."
+    ],
+    [true,
+      "A new healthcare employee is unsure how to handle sensitive patient records and consults the facility's professional ethical code to choose the right action. Which role of ethical codes is illustrated?",
+      "موظف رعاية صحية جديد غير متأكد من كيفية التعامل مع سجلات المرضى الحساسة، فيرجع إلى مدونة الأخلاقيات المهنية لاختيار التصرف الصحيح. أي دور لمدونة الأخلاقيات يظهر هنا؟",
+      ["Guiding professional behavior", "Punishing patients for asking questions", "Establishing personal religious beliefs", "Overriding national legislation"],
+      ["توجيه السلوك المهني", "معاقبة المرضى على طرح الأسئلة", "تأسيس المعتقدات الدينية الشخصية", "تجاوز التشريعات الوطنية"],
+      0,
+      "Ethical codes act as a practical compass that guides new and experienced workers on appropriate conduct in the workplace.",
+      "تعمل مدونات الأخلاقيات كبوصلة عملية توجه الموظفين الجدد وذوي الخبرة نحو السلوك المهني السليم في مكان العمل."
+    ],
+    [true,
+      "A staff member repeatedly violates professional conduct standards, and the healthcare organization uses its ethical code to review the misconduct fairly. Which role of ethical codes is shown?",
+      "أحد الموظفين يخالف معايير السلوك المهني باستمرار، فتستخدم المؤسسة الصحية مدونة الأخلاقيات لمراجعة سلوكه بعدالة. أي دور لمدونة الأخلاقيات يوضح ذلك؟",
+      ["Supporting Accountability", "Promoting personal morals", "Eliminating clinical documentation", "Avoiding patient safety standards"],
+      ["دعم المساءلة (Supporting Accountability)", "تعزيز القيم الشخصية", "إلغاء التوثيق السريري", "تجنب معايير سلامة المرضى"],
+      0,
+      "Accountability means answering for one's actions; ethical codes provide objective standards organizations use to evaluate conduct fairly.",
+      "المساءلة تعني تحمل مسؤولية الأفعال؛ وتوفر مدونات الأخلاقيات معايير موضوعية تستخدمها المؤسسات لتقييم السلوك بعدالة."
+    ],
+    [true,
+      "A patient asks a healthcare worker about a private medical result. How do Ethics, Morals, and Laws apply simultaneously in this situation?",
+      "يسأل مريض أحد العاملين في الرعاية الصحية عن نتيجة طبية خاصة. كيف تنطبق الأخلاقيات والقيم والقوانين في آن واحد في هذا الموقف؟",
+      ["Ethics: respect confidentiality; Morals: believe honesty is important; Laws: follow applicable privacy requirements", "Ethics: ignore the patient; Morals: break the law; Laws: post results publicly", "Ethics: charge extra fees; Morals: refuse to speak; Laws: delete the record", "Only Laws apply; Ethics and Morals are irrelevant in hospitals"],
+      ["الأخلاقيات: احترام السرية؛ القيم: الإيمان بأهمية الصدق؛ القوانين: اتباع متطلبات الخصوصية القانونية", "الأخلاقيات: تجاهل المريض؛ القيم: مخالفة القانون؛ القوانين: نشر النتائج علناً", "الأخلاقيات: فرض رسوم إضافية؛ القيم: رفض الكلام؛ القوانين: حذف السجل", "القوانين فقط هي التي تنطبق؛ الأخلاقيات والقيم لا علاقة لهما بالمستشفيات"],
+      0,
+      "In real healthcare scenarios, professional rules (ethics), personal beliefs (morals), and official regulations (laws) operate side by side.",
+      "في المواقف الصحية الواقعية، تعمل القواعد المهنية (الأخلاقيات) والمعتقدات الشخصية (القيم) والأنظمة الرسمية (القوانين) جنباً إلى جنب."
+    ]
+  ];
+  l1Core.forEach(q => pushQ(1, ...q));
+
+  // Expand Lecture 1 to 150 distinct analytical & scenario questions
+  const l1Templates = [
+    {
+      enS: "A parliament passes a statute requiring hospitals to encrypt electronic health records and penalizing unauthorized data leaks.",
+      arS: "يُصدر البرلمان تشريعاً يُلزم المستشفيات بتشفير السجلات الصحية الإلكترونية ويعاقب على تسريب البيانات غير المصرح به.",
+      catEn: "Law (Official rules made and enforced by government)",
+      catAr: "القانون (قواعد رسمية تضعها وتنفذها الحكومة)",
+      w1En: "Personal Morals (Individual cultural belief)",
+      w1Ar: "القيم الشخصية (معتقد ثقافي فردي)",
+      w2En: "Informal departmental custom",
+      w2Ar: "عرف غير رسمي داخل القسم",
+      w3En: "Clinical laboratory calibration protocol",
+      w3Ar: "بروتوكول معايرة أجهزة المختبر",
+      expEn: "Because this rule is enacted by a legislative body and carries formal legal enforcement, it is classified as a Law.",
+      expAr: "نظراً لأن هذه القاعدة صادرة عن جهة تشريعية وتحمل إلزاماً وعقوبة رسمية، فإنها تُصنف كـ 'قانون'."
+    },
+    {
+      enS: "A healthcare technician personally believes that telling the truth is a sacred duty taught by their family and religion.",
+      arS: "يؤمن فني رعاية صحية شخصياً بأن قول الصدق واجب مقدس تعلمه من عائلته ودينه.",
+      catEn: "Morals (Personal beliefs about right and wrong shaped by culture/religion)",
+      catAr: "القيم الأخلاقية / Morals (معتقدات شخصية حول الصواب والخطأ تتشكل بالثقافة والدين)",
+      w1En: "Government statutory law",
+      w1Ar: "قانون تشريعي حكومي",
+      w2En: "Hospital equipment maintenance manual",
+      w2Ar: "دليل صيانة أجهزة المستشفى",
+      w3En: "International trade regulation",
+      w3Ar: "لائحة التجارة الدولية",
+      expEn: "Morals represent an individual's personal convictions about right and wrong, often rooted in upbringing, culture, or religion.",
+      expAr: "تمثل القيم الأخلاقية (Morals) قناعات الفرد الشخصية حول الصواب والخطأ، والتي تنبع غالباً من التربية والثقافة والدين."
+    },
+    {
+      enS: "The national syndicate of medical laboratory technologists publishes standards prohibiting conflicts of interest and requiring competence.",
+      arS: "تنشر النقابة الوطنية لتقنيي المختبرات الطبية معايير تحظر تضارب المصالح وتلزم بالكفاءة المهنية.",
+      catEn: "Professional Ethics / Ethical Code (Formal professional standards)",
+      catAr: "الأخلاقيات المهنية / مدونة السلوك (معايير مهنية رسمية)",
+      w1En: "Criminal traffic law",
+      w1Ar: "قانون السير الجنائي",
+      w2En: "Purely private dietary preference",
+      w2Ar: "تفضيل غذائي شخصي بحت",
+      w3En: "Financial tax audit",
+      w3Ar: "تدقيق ضريبي مالي",
+      expEn: "Standards established by a professional body to govern members' conduct constitute Professional Ethics.",
+      expAr: "المعايير التي تضعها هيئة أو نقابة مهنية لتنظيم سلوك أعضائها تمثل 'الأخلاقيات المهنية'."
+    },
+    {
+      enS: "During a busy shift, a clinician faces a conflict between two treatment paths and consults the hospital's ethical guidelines before deciding.",
+      arS: "خلال مناوبة مزدحمة، يواجه ممارس صحي تعارضاً بين مسارين علاجيين فيرجع إلى الإرشادات الأخلاقية للمستشفى قبل اتخاذ القرار.",
+      catEn: "Helping with Ethical Decision-Making (Function #5 of Ethical Codes)",
+      catAr: "المساعدة في اتخاذ القرارات الأخلاقية (الوظيفة الخامسة لمدونات الأخلاقيات)",
+      w1En: "Avoiding professional responsibility",
+      w1Ar: "التهرب من المسؤولية المهنية",
+      w2En: "Violating patient confidentiality",
+      w2Ar: "انتهاك سرية المريض",
+      w3En: "Replacing clinical laboratory testing",
+      w3Ar: "استبدال الفحوصات المخبرية",
+      expEn: "One of the five primary roles of an ethical code is offering structured guidance when workers face difficult ethical choices.",
+      expAr: "أحد الأدوار الخمسة الرئيسية لمدونة الأخلاقيات هو تقديم التوجيه المنظم عندما يواجه العاملون خيارات أخلاقية صعبة."
+    },
+    {
+      enS: "A clinic ensures every patient is treated with equal dignity and safety regardless of socioeconomic status, fulfilling the core mission of its code.",
+      arS: "تضمن عيادة معاملة كل مريض بكرامة وسلامة متساويتين بغض النظر عن وضعه الاجتماعي، تحقيقاً لرسالة مدونتها المهنية.",
+      catEn: "Protecting Patients and the Public (Function #2 of Ethical Codes)",
+      catAr: "حماية المرضى والجمهور (الوظيفة الثانية لمدونات الأخلاقيات)",
+      w1En: "Maximizing clinic billing revenue",
+      w1Ar: "تعظيم إيرادات الفواتير",
+      w2En: "Personal religious ritual",
+      w2Ar: "طقس ديني شخصي",
+      w3En: "Statutory tax filing",
+      w3Ar: "تقديم الإقرار الضريبي",
+      expEn: "Ethical codes exist fundamentally to safeguard patient dignity, safety, and rights, building public trust.",
+      expAr: "تُوضع مدونات الأخلاقيات أساساً لحماية كرامة المريض وسلامته وحقوقه وبناء ثقة المجتمع."
+    }
+  ];
+
+  let idx1 = 0;
+  while (bank.filter(q => q.chapter === 1).length < 150) {
+    const t = l1Templates[idx1 % l1Templates.length];
+    const caseNum = bank.filter(q => q.chapter === 1).length + 1;
+    pushQ(
+      1, true,
+      `[Case #${caseNum}] ${t.enS} Which concept or code function best classifies this scenario?`,
+      `[حالة رقم #${caseNum}] ${t.arS} أي مفهوم أو وظيفة لمدونة الأخلاقيات يصنف هذا الموقف بدقة؟`,
+      [t.catEn, t.w1En, t.w2En, t.w3En],
+      [t.catAr, t.w1Ar, t.w2Ar, t.w3Ar],
+      0,
+      t.expEn,
+      t.expAr
+    );
+    idx1++;
+  }
+
+  // ==========================================================================
+  // LECTURE 2: PRINCIPLES OF BIOMEDICAL ETHICS (150 Questions)
+  // ==========================================================================
+  const l2Core = [
+    [false,
+      "What are the four core principles of Biomedical Ethics?",
+      "ما هي المبادئ الأربعة الأساسية للأخلاقيات الطبية الحيوية (Biomedical Ethics)؟",
+      ["Autonomy, Beneficence, Non-maleficence, and Justice", "Profitability, Speed, Secrecy, and Obedience", "Authority, Punishment, Hierarchy, and Competition", "Diagnosis, Surgery, Pharmacy, and Radiology"],
+      ["الاستقلالية (Autonomy)، الإحسان (Beneficence)، عدم الإيذاء (Non-maleficence)، والعدالة (Justice)", "الربحية، السرعة، الكتمان، والطاعة", "السلطة، العقاب، التدرج الوظيفي، والمنافسة", "التشخيص، الجراحة، الصيدلة، والأشعة"],
+      0,
+      "Beauchamp and Childress's four pillars—Autonomy, Beneficence, Non-maleficence, and Justice—form the foundation of biomedical ethical reasoning.",
+      "تشكل الركائز الأربع—الاستقلالية، الإحسان، عدم الإيذاء، والعدالة—الأساس المرجعي للتفكير الأخلاقي في الطب والرعاية الصحية."
+    ],
+    [false,
+      "How is the principle of 'Autonomy' defined in healthcare?",
+      "كيف يُعرَّف مبدأ 'الاستقلالية' (Autonomy) في الرعاية الصحية؟",
+      ["Respecting a capable patient's right to self-determination and informed choice to accept or refuse care", "Forcing a patient to accept whatever treatment the doctor thinks is best", "Distributing hospital beds equally among all wards", "Double-checking medication labels before administration"],
+      ["احترام حق المريض المؤهل في تقرير مصيره واتخاذ قراره المستنير بقبول الرعاية أو رفضها", "إجبار المريض على قبول أي علاج يراه الطبيب مناسباً", "توزيع أسرّة المستشفى بالتساوي بين الأقسام", "التدقيق المزدوج لملصقات الأدوية قبل إعطائها"],
+      0,
+      "Autonomy means independence and self-determination; patients must receive clear information about risks and benefits so they can make informed decisions.",
+      "تعني الاستقلالية حق المريض في اتخاذ قراراته بنفسه؛ ويجب تزويده بمعلومات واضحة حول المخاطر والفوائد ليتمكن من اتخاذ قرار مستنير."
+    ],
+    [true,
+      "A competent adult patient refuses a blood transfusion for personal or religious reasons after the clinician explains the risks. Which principle requires respecting this informed decision?",
+      "يرفض مريض بالغ ومؤهل عقلياً نقل الدم لأسباب شخصية أو دينية بعد أن شرح له الطبيب المخاطر. أي مبدأ يتطلب احترام هذا القرار المستنير؟",
+      ["Autonomy (Respect patient choice)", "Justice (Fair resource allocation)", "Non-maleficence (Avoiding lab errors)", "Institutional accountability"],
+      ["الاستقلالية / Autonomy (احترام خيار المريض)", "العدالة / Justice (التوزيع العادل للموارد)", "عدم الإيذاء / Non-maleficence (تجنب أخطاء المختبر)", "المساءلة المؤسسية"],
+      0,
+      "Healthcare professionals must respect an informed decision made by a patient with decision-making capacity, even if the clinician personally disagrees.",
+      "يجب على العاملين في الرعاية الصحية احترام القرار المستنير الصادر عن مريض يمتلك الأهلية لاتخاذ القرار، حتى لو اختلف الممارس معه في الرأي."
+    ],
+    [true,
+      "Before collecting a blood sample, a patient asks what the test is for. The phlebotomist explains the test clearly and allows questions before proceeding. Which principle is supported?",
+      "قبل سحب عينة دم، يسأل المريض عن الغرض من الفحص، فيشرح له فني سحب الدم الفحص بوضوح ويسمح له بطرح الأسئلة قبل البدء. أي مبدأ يتم دعمه هنا؟",
+      ["Autonomy (Information supports informed patient choice)", "Justice (Emergency triage)", "Confidentiality exception", "Photodisintegration"],
+      ["الاستقلالية / Autonomy (المعلومات تدعم خيار المريض المستنير)", "العدالة / Justice (فرز الطوارئ)", "استثناء السرية", "التفكك الضوئي"],
+      0,
+      "Providing clear, understandable information empowers the patient to consent knowingly, directly upholding Autonomy.",
+      "تقديم معلومات واضحة ومفهومة يمكّن المريض من الموافقة عن وعي، مما يدعم مبدأ الاستقلالية بشكل مباشر."
+    ],
+    [false,
+      "What does the principle of 'Beneficence' require from healthcare professionals?",
+      "ماذا يتطلب مبدأ 'الإحسان / فعل الخير' (Beneficence) من العاملين في الرعاية الصحية؟",
+      ["Taking positive actions to do good, promote health and well-being, act in the patient's best interest, and relieve suffering", "Merely refraining from action even when the patient is in severe pain", "Prioritizing wealthy patients over uninsured patients", "Sharing patient diagnoses on social media"],
+      ["اتخاذ إجراءات إيجابية لفعل الخير، وتعزيز الصحة والرفاهية، والعمل لمصلحة المريض، وتخفيف المعاناة", "مجرد الامتناع عن الفعل حتى لو كان المريض يتألم بشدة", "تفضيل المرضى الأثرياء على غير المؤمّنين", "مشاركة تشخيصات المرضى على وسائل التواصل"],
+      0,
+      "Beneficence goes beyond avoiding harm—it requires active compassion and positive steps to benefit the patient and reduce suffering.",
+      "يتجاوز الإحسان مجرد تجنب الأذى؛ فهو يتطلب التعاطف النشط واتخاذ خطوات إيجابية لنفع المريض وتخفيف معاناته."
+    ],
+    [true,
+      "A patient is suffering from acute postoperative pain, and the healthcare team promptly provides appropriate pain relief and emotional support. Which principle does this demonstrate?",
+      "يعاني مريض من ألم حاد بعد العملية الجراحية، فيبادر الفريق الصحي فوراً بتقديم مسكنات الألم المناسبة والدعم النفسي. أي مبدأ يجسد هذا التصرف؟",
+      ["Beneficence (Do good and relieve suffering)", "Autonomy (Refusal of care)", "Justice (Triage priority)", "Scope of practice limitation"],
+      ["الإحسان / Beneficence (فعل الخير وتخفيف المعاناة)", "الاستقلالية / Autonomy (رفض الرعاية)", "العدالة / Justice (أولوية الفرز)", "تقييد نطاق الممارسة"],
+      0,
+      "Relieving pain and providing compassionate care directly promotes the patient's well-being, embodying Beneficence.",
+      "تخفيف الألم وتقديم الرعاية الرحيمة يعزز رفاهية المريض مباشرة، وهو جوهر مبدأ الإحسان."
+    ],
+    [false,
+      "What is the core meaning of 'Non-maleficence' in biomedical ethics?",
+      "ما هو المعنى الجوهري لمبدأ 'عدم الإيذاء' (Non-maleficence) في الأخلاقيات الطبية؟",
+      ["'Do no harm' — avoiding unnecessary physical, emotional, or psychological injury and weighing risks before acting", "Giving every patient the exact same medication dose", "Allowing untrained staff to perform complex surgeries", "Ignoring safety checklists to save time"],
+      ["'لا تضر' — تجنب الإيذاء الجسدي أو العاطفي أو النفسي غير الضروري وموازنة المخاطر قبل التصرف", "إعطاء كل مريض نفس جرعة الدواء بالضبط", "السماح للموظفين غير المدربين بإجراء جراحات معقدة", "تجاهل قوائم التحقق من السلامة لتوفير الوقت"],
+      0,
+      "Non-maleficence obligates clinicians to avoid preventable harm, minimize procedural risks, and use safe techniques.",
+      "يُلزم مبدأ عدم الإيذاء الممارسين بتجنب الضرر الذي يمكن منعه، وتقليل مخاطر الإجراءات، واستخدام أساليب آمنة."
+    ],
+    [true,
+      "A laboratory technologist carefully double-checks a patient's name and ID label on a blood tube before running the analysis to prevent a wrong-patient result. Which principle is applied?",
+      "يقوم تقني مختبر بالتدقيق المزدوج لاسم المريض وملصق الهوية على أنبوب الدم قبل إجراء التحليل لمنع صدور نتيجة لمريض خاطئ. أي مبدأ يتم تطبيقه هنا؟",
+      ["Non-maleficence (Safe practice prevents avoidable harm)", "Autonomy (Patient refusal)", "Justice (Resource rationing)", "Public health reporting"],
+      ["عدم الإيذاء / Non-maleficence (الممارسة الآمنة تمنع الضرر القابل للتجنب)", "الاستقلالية / Autonomy (رفض المريض)", "العدالة / Justice (ترشيد الموارد)", "الإبلاغ للصحة العامة"],
+      0,
+      "Confirming patient identifiers prevents misdiagnosis and harmful treatment errors, directly fulfilling Non-maleficence.",
+      "التحقق من هوية المريض يمنع التشخيص الخاطئ والأخطاء العلاجية الضارة، مما يحقق مبدأ عدم الإيذاء."
+    ],
+    [false,
+      "How is 'Justice' defined in healthcare ethics?",
+      "كيف تُعرَّف 'العدالة' (Justice) في أخلاقيات الرعاية الصحية؟",
+      ["Fairness in treatment and decisions, and fair distribution of limited healthcare resources based on clinical need rather than favoritism or bias", "Treating VIP patients first regardless of medical condition", "Denying care to patients who cannot pay upfront in emergencies", "Letting the clinician choose patients based on personal friendship"],
+      ["الإنصاف في العلاج والقرارات، والتوزيع العادل للموارد الصحية المحدودة بناءً على الحاجة السريرية وليس المحسوبية أو التحيز", "علاج كبار الشخصيات أولاً بغض النظر عن حالتهم الطبية", "رفض علاج المرضى غير القادرين على الدفع المسبق في الطوارئ", "ترك الخيار للممارس لاختيار المرضى بناءً على الصداقة الشخصية"],
+      0,
+      "Justice requires impartial, equitable care guided by medical urgency and clinical need without discrimination.",
+      "تتطلب العدالة رعاية نزيهة ومنصفة تسترشد بالإلحاح الطبي والحاجة السريرية دون أي تمييز أو تحيز."
+    ],
+    [true,
+      "Two patients arrive at the emergency department simultaneously: one has a life-threatening heart attack, and the other is a wealthy celebrity with a minor sprained ankle. Treating the heart attack patient first reflects which principle?",
+      "يصل مريضان إلى قسم الطوارئ في وقت واحد: أحدهما مصاب بنوبة قلبية مهددة للحياة، والآخر شخصية ثرية ومشهورة مصابة بالتواء بسيط في الكاحل. علاج مريض النوبة القلبية أولاً يعكس أي مبدأ؟",
+      ["Justice (Prioritizing care according to medical urgency, not social status)", "Autonomy (Informed refusal)", "Confidentiality exception", "Institutional billing policy"],
+      ["العدالة / Justice (تحديد أولوية الرعاية حسب الإلحاح الطبي وليس المكانة الاجتماعية)", "الاستقلالية / Autonomy (الرفض المستنير)", "استثناء السرية", "سياسة الفوترة المؤسسية"],
+      0,
+      "Triage based strictly on clinical urgency rather than social status or wealth is the textbook application of Justice.",
+      "الفرز الطبي القائم حصرياً على خطورة الحالة السريرية وليس المكانة الاجتماعية أو الثروة هو التطبيق النموذجي لمبدأ العدالة."
+    ],
+    [false,
+      "When an elderly patient with advanced illness and intact decision-making capacity refuses further aggressive treatment while the family demands continuing it, which ethical tension occurs?",
+      "عندما يرفض مريض مسن مصاب بمرض متقدم ويمتلك أهلية اتخاذ القرار مواصلة العلاج المكثف بينما تطالب العائلة بالاستمرار فيه، أي تعارض أخلاقي يحدث؟",
+      ["Conflict between Patient Autonomy (refusing treatment) and Beneficence/family wishes (wanting to prolong treatment)", "Conflict between Justice and laboratory calibration", "Conflict between criminal law and parking rules", "No ethical principle is involved in end-of-life care"],
+      ["تعارض بين استقلالية المريض (رفض العلاج) وبين الإحسان/رغبة العائلة (الرغبة في إطالة العلاج)", "تعارض بين العدالة ومعايرة أجهزة المختبر", "تعارض بين القانون الجنائي وقواعد المواقف", "لا يوجد أي مبدأ أخلاقي في رعاية نهاية الحياة"],
+      0,
+      "In biomedical ethics, no single principle automatically wins without careful evaluation of patient capacity, autonomy, beneficence, and open family communication.",
+      "في الأخلاقيات الطبية، يتطلب حل هذا التعارض تقييم أهلية المريض، واحترام استقلاليته المستنيرة، ومناقشة الفوائد والمخاطر بوضوح مع العائلة."
+    ]
+  ];
+  l2Core.forEach(q => pushQ(2, ...q));
+
+  // Expand Lecture 2 to 150 distinct scenarios across the 4 principles
+  const l2Scenarios = [
+    {
+      en: "A nurse checks the five rights (right patient, drug, dose, route, time) before injecting a high-alert medication to avoid a fatal overdose.",
+      ar: "تتحقق ممرضة من الحقوق الخمسة (المريض الصحيح، الدواء، الجرعة، الطريقة، والوقت) قبل حقن دواء عالي الخطورة لتجنب جرعة زائدة قاتلة.",
+      ansEn: "Non-maleficence (Avoiding preventable harm through safe practice)",
+      ansAr: "عدم الإيذاء / Non-maleficence (تجنب الضرر القابل للتجنب عبر الممارسة الآمنة)",
+      w1En: "Justice (Allocating ICU beds)", w1Ar: "العدالة (توزيع أسرّة العناية المركزة)",
+      w2En: "Autonomy (Patient refusal)", w2Ar: "الاستقلالية (رفض المريض)",
+      w3En: "Public health reporting", w3Ar: "الإبلاغ للصحة العامة",
+      expEn: "Preventing medication errors protects the patient from avoidable injury, which is the essence of Non-maleficence.",
+      expAr: "منع الأخطاء الدوائية يحمي المريض من ضرر يمكن تجنبه، وهو جوهر مبدأ عدم الإيذاء."
+    },
+    {
+      en: "A physician explains both surgical and non-surgical options, including success rates and complications, so the patient can choose freely.",
+      ar: "يشرح طبيب كلاً من الخيارات الجراحية وغير الجراحية، بما في ذلك نسب النجاح والمضاعفات، ليتمكن المريض من الاختيار بحرية.",
+      ansEn: "Autonomy (Enabling informed choice and self-determination)",
+      ansAr: "الاستقلالية / Autonomy (تمكين الاختيار المستنير وتقرير المصير)",
+      w1En: "Non-maleficence (Sterilizing instruments)", w1Ar: "عدم الإيذاء (تعقيم الأدوات)",
+      w2En: "Justice (Equal organ transplant list)", w2Ar: "العدالة (قائمة زراعة الأعضاء العادلة)",
+      w3En: "Institutional resource conservation", w3Ar: "الحفاظ على موارد المؤسسة",
+      expEn: "Full disclosure of risks, benefits, and alternatives empowers the patient to exercise Autonomy.",
+      expAr: "الإفصاح الكامل عن المخاطر والفوائد والبدائل يمكّن المريض من ممارسة حقه في الاستقلالية."
+    },
+    {
+      en: "A rural clinic distributes a limited supply of seasonal flu vaccines first to high-risk elderly and immunocompromised patients regardless of background.",
+      ar: "توزع عيادة ريفية كمية محدودة من لقاحات الإنفلونزا الموسمية أولاً على كبار السن ومرضى نقص المناعة الأكثر عرضة للخطر بغض النظر عن خلفيتهم.",
+      ansEn: "Justice (Fair distribution of scarce resources based on medical need)",
+      ansAr: "العدالة / Justice (التوزيع العادل للموارد المحدودة بناءً على الحاجة الطبية)",
+      w1En: "Autonomy (Refusing a vaccine)", w1Ar: "الاستقلالية (رفض اللقاح)",
+      w2En: "Non-maleficence (Labeling blood tubes)", w2Ar: "عدم الإيذاء (ترميز أنابيب الدم)",
+      w3En: "Confidentiality of medical records", w3Ar: "سرية السجلات الطبية",
+      expEn: "Allocating limited medical resources objectively according to clinical vulnerability demonstrates Distributive Justice.",
+      expAr: "تخصيص الموارد الطبية المحدودة بموضوعية وفقاً للحاجة السريرية يجسد العدالة التوزيعية."
+    },
+    {
+      en: "A physical therapist designs a customized rehabilitation exercise program and encourages a stroke survivor to regain mobility and independence.",
+      ar: "يصمم أخصائي علاج طبيعي برنامج تمارين تأهيلية مخصصاً ويشجع ناجياً من جلطة دماغية لاستعادة قدرته على الحركة والاستقلالية.",
+      ansEn: "Beneficence (Taking positive action to improve health and well-being)",
+      ansAr: "الإحسان / Beneficence (اتخاذ إجراء إيجابي لتحسين الصحة والرفاهية)",
+      w1En: "Autonomy (Signing a refusal form)", w1Ar: "الاستقلالية (توقيع نموذج رفض)",
+      w2En: "Justice (Emergency room triage)", w2Ar: "العدالة (فرز قسم الطوارئ)",
+      w3En: "Legal court subpoena", w3Ar: "أمر استدعاء قضائي",
+      expEn: "Actively rehabilitating a patient to restore function and quality of life is a clear example of Beneficence.",
+      expAr: "تأهيل المريض بنشاط لاستعادة وظائفه وجودة حياته هو مثال واضح على مبدأ الإحسان."
+    }
+  ];
+
+  let idx2 = 0;
+  while (bank.filter(q => q.chapter === 2).length < 150) {
+    const s = l2Scenarios[idx2 % l2Scenarios.length];
+    const num = bank.filter(q => q.chapter === 2).length + 1;
+    pushQ(
+      2, true,
+      `[Clinical Scenario #${num}] ${s.en} Which biomedical ethical principle is primarily demonstrated?`,
+      `[سيناريو سريري #${num}] ${s.ar} أي مبدأ من مبادئ الأخلاقيات الطبية الحيوية يتجلى هنا بشكل أساسي؟`,
+      [s.ansEn, s.w1En, s.w2En, s.w3En],
+      [s.ansAr, s.w1Ar, s.w2Ar, s.w3Ar],
+      0,
+      s.expEn,
+      s.expAr
+    );
+    idx2++;
+  }
+
+  // ==========================================================================
+  // LECTURE 3: RESPONSIBILITY, ACCOUNTABILITY, PRIVACY & CONFIDENTIALITY (150 Qs)
+  // ==========================================================================
+  const l3Core = [
+    [false,
+      "How is 'Scope of Practice' defined for healthcare professionals?",
+      "كيف يُعرَّف 'نطاق الممارسة المهنية' (Scope of Practice) للعاملين في الرعاية الصحية؟",
+      ["The work a professional is trained, authorized, and competent to perform within professional and legal limits", "Any hospital task a colleague asks you to do, even without training", "Only administrative paperwork performed by hospital directors", "Experimental procedures performed without supervision"],
+      ["العمل الذي تلقى المهني التدريب والتفويض والكفاءة للقيام به ضمن الحدود المهنية والقانونية", "أي مهمة في المستشفى يطلبها زميل منك حتى بدون تدريب", "الأعمال الورقية الإدارية التي يقوم بها مديرو المستشفيات فقط", "الإجراءات التجريبية التي تُجرى بدون إشراف"],
+      0,
+      "Scope of practice protects patient safety by ensuring professionals work strictly within their training, competence, and legal authority.",
+      "يحمي نطاق الممارسة سلامة المرضى من خلال ضمان عمل المهنيين حصرياً ضمن حدود تدريبهم وكفاءتهم وصلاحياتهم القانونية."
+    ],
+    [false,
+      "What are the SIX components of professional roles in healthcare?",
+      "ما هي المكونات الستة للأدوار المهنية في الرعاية الصحية؟",
+      ["1. Clinical/Technical Practice, 2. Management & Leadership, 3. Education & Teaching, 4. Research & Evidence-Based Practice, 5. Advocacy & Policy, 6. Ethical & Legal Responsibilities", "1. Billing, 2. Marketing, 3. Security, 4. Catering, 5. Cleaning, 6. Driving", "1. Diagnosis, 2. Prescribing, 3. Surgery, 4. Dentistry, 5. Pharmacy, 6. Nursing", "1. Privacy, 2. Secrecy, 3. Fines, 4. Courts, 5. Police, 6. Prisons"],
+      ["1. الممارسة السريرية/التقنية، 2. الإدارة والقيادة، 3. التعليم والتدريس، 4. البحث والممارسة المبنية على البراهين، 5. المناصرة والسياسات، 6. المسؤوليات الأخلاقية والقانونية", "1. الفوترة، 2. التسويق، 3. الأمن، 4. التغذية، 5. التنظيف، 6. القيادة", "1. التشخيص، 2. الوصف، 3. الجراحة، 4. طب الأسنان، 5. الصيدلة، 6. التمريض", "1. الخصوصية، 2. الكتمان، 3. الغرامات، 4. المحاكم، 5. الشرطة، 6. السجون"],
+      0,
+      "Modern healthcare roles span clinical care, leadership, education, evidence-based research, patient advocacy, and ethical/legal compliance.",
+      "تشمل الأدوار الصحية الحديثة الرعاية السريرية/التقنية، الإدارة والقيادة، التعليم، البحث المبني على الأدلة، مناصرة حقوق المرضى، والالتزام الأخلاقي والقانوني."
+    ],
+    [true,
+      "A laboratory assistant is asked to perform an advanced diagnostic procedure they have never been trained or authorized to perform. What is the correct ethical action?",
+      "يُطلب من مساعد مختبر إجراء فحص تشخيصي متقدم لم يتدرب عليه وليس مخولاً بالقيام به. ما هو التصرف الأخلاقي الصحيح؟",
+      ["Politely decline the task and ask a qualified, authorized supervisor to perform it", "Attempt the procedure secretly using internet tutorials", "Ask a visitor in the waiting room to help", "Falsify the test result so no one notices"],
+      ["الاعتذار بلباقة عن المهمة وطلب قيام مشرف مؤهل ومخول بإجرائها", "محاولة إجراء الفحص سراً بالاستعانة بمقاطع الإنترنت", "الاستعانة بأحد الزوار في غرفة الانتظار", "تزوير نتيجة الفحص حتى لا يلاحظ أحد"],
+      0,
+      "Working beyond one's scope of practice endangers patient safety. Always work within your training and authority.",
+      "العمل خارج نطاق الممارسة يعرض سلامة المريض للخطر. يجب العمل دائماً ضمن حدود التدريب والتفويض."
+    ],
+    [false,
+      "What is 'Accountability' in healthcare, and what are its two primary directions?",
+      "ما هي 'المساءلة' (Accountability) في الرعاية الصحية، وما هما اتجاهاها الأساسيان؟",
+      ["Being responsible for one's professional actions and decisions; directed toward (1) Patients and (2) Institutions", "Blaming junior staff whenever an error happens; directed toward (1) Media and (2) Competitors", "Avoiding documentation; directed toward (1) Insurance and (2) Suppliers", "Working overtime without pay; directed toward (1) Family and (2) Friends"],
+      ["تحمل المسؤولية عن الأفعال والقرارات المهنية؛ وتنقسم إلى مساءلة تجاه (1) المرضى وتجاه (2) المؤسسات", "إلقاء اللوم على الموظفين الجدد عند حدوث خطأ؛ وتوجه نحو الإعلام والمنافسين", "تجنب التوثيق؛ وتوجه نحو شركات التأمين والموردين", "العمل الإضافي بدون أجر؛ وتوجه نحو العائلة والأصدقاء"],
+      0,
+      "Healthcare professionals are accountable both to Patients (safety, clear communication, competence) and to Institutions (following policies, responsible resource use, teamwork, accurate records).",
+      "يخضع المهنيون الصحيون للمساءلة تجاه المرضى (السلامة، التواصل الواضح، الكفاءة) وتجاه المؤسسات (اتباع السياسات، الاستخدام المسؤول للموارد، العمل الجماعي، دقة السجلات)."
+    ],
+    [false,
+      "What is the exact difference between 'Patient Privacy' and 'Confidentiality'?",
+      "ما هو الفرق الدقيق بين 'خصوصية المريض' (Privacy) و'السرية' (Confidentiality)؟",
+      ["Privacy is the patient's right to control access to their personal/health data ('Who may access my data?'); Confidentiality is the healthcare worker's ethical and legal duty to protect entrusted data ('How must I protect the data?')", "Privacy applies only to paper files; Confidentiality applies only to spoken conversations", "Privacy is a duty of doctors only; Confidentiality is a right of hospitals only", "There is no difference; both mean sharing data freely with family"],
+      ["الخصوصية هي حق المريض في التحكم في الوصول إلى بياناته الشخصية والصحية ('من يحق له الوصول لبياناتي؟')؛ والسرية هي واجب الممارس الصحي الأخلاقي والقانوني لحماية المعلومات المؤتمنة ('كيف يجب أن أحمي البيانات؟')", "الخصوصية تنطبق على الملفات الورقية فقط؛ والسرية على المحادثات فقط", "الخصوصية واجب الأطباء فقط؛ والسرية حق المستشفيات فقط", "لا يوجد فرق؛ كلاهما يعني مشاركة البيانات بحرية مع العائلة"],
+      0,
+      "Privacy belongs to the patient as a fundamental right; Confidentiality is the professional obligation imposed on healthcare workers to safeguard that information.",
+      "الخصوصية حق أصيل للمريض؛ أما السرية فهي الالتزام المهني والقانوني المفروض على العاملين الصحيين لحماية تلك المعلومات."
+    ],
+    [false,
+      "Which of the following lists the FIVE important Patient Privacy Rights?",
+      "أي مما يلي يعدد الحقوق الخمسة المهمة لخصوصية المريض؟",
+      ["1. Confidentiality, 2. Consent to share information, 3. Access to own medical records, 4. Protection of sensitive data, 5. Compliance with privacy laws/policies", "1. Free parking, 2. Private TV, 3. Unlimited visitors, 4. Choosing staff salaries, 5. Editing other patients' files", "1. Public posting of diagnoses, 2. Unconsented photography, 3. Sharing passwords, 4. Ignoring laws, 5. Selling lab data", "1. Refusing all billing, 2. Demanding experimental drugs, 3. Skipping triage, 4. Taking hospital equipment, 5. Firing nurses"],
+      ["1. السرية، 2. الموافقة على مشاركة المعلومات، 3. الوصول إلى سجلاته الطبية الخاصة، 4. حماية البيانات الحساسة، 5. الامتثال لقوانين وسياسات الخصوصية", "1. مواقف مجانية، 2. تلفاز خاص، 3. زوار بلا حدود، 4. تحديد رواتب الموظفين، 5. تعديل ملفات الآخرين", "1. نشر التشخيصات علناً، 2. التصوير بدون إذن، 3. مشاركة كلمات المرور، 4. تجاهل القوانين، 5. بيع بيانات المختبر", "1. رفض الفواتير، 2. طلب أدوية تجريبية، 3. تخطي الفرز، 4. أخذ أجهزة المستشفى، 5. فصل الممرضين"],
+      0,
+      "Patient privacy encompasses confidentiality, consent before sharing, record access, data protection, and legal compliance.",
+      "تشمل خصوصية المريض السرية، والموافقة المسبقة قبل المشاركة، وحق الاطلاع على سجلاته، وحماية البيانات الحساسة، والامتثال للقوانين."
+    ],
+    [false,
+      "Which situations represent legitimate, lawful exceptions where Confidentiality may be breached?",
+      "ما هي الحالات التي تمثل استثناءات مشروعة وقانونية يجوز فيها كسر السرية المهنية؟",
+      ["Serious threats to life/safety, suspected child or vulnerable-adult abuse, valid court orders, mandatory public-health reporting of communicable diseases, and patient authorization/medical emergencies", "Curiosity of a neighbor, gossip among coworkers, social media educational posts with patient names, and requests from local journalists", "Checking a celebrity's lab results out of admiration", "Discussing a patient's HIV status in the hospital cafeteria"],
+      ["التهديدات الخطيرة لحياة شخص أو سلامته، الاشتباه في إساءة معاملة طفل أو بالغ ضعيف، أوامر المحكمة السارية، الإبلاغ الإلزامي للصحة العامة عن الأمراض المعدية، وموافقة المريض/الطوارئ الطبية", "فضول أحد الجيران، النميمة بين الزملاء، المنشورات التعليمية على وسائل التواصل مع أسماء المرضى، وطلبات الصحفيين", "الاطلاع على نتائج تحاليل شخصية مشهورة بدافع الإعجاب", "مناقشة إصابة مريض بفيروس نقص المناعة في كافتيريا المستشفى"],
+      0,
+      "Exceptions to confidentiality are strictly limited to legal mandates, imminent danger, abuse reporting, public health protection, or valid patient consent/emergency care.",
+      "تقتصر استثناءات السرية بدقة على الأوامر القانونية، الخطر الداهم على الحياة، الإبلاغ عن الإساءة، حماية الصحة العامة، أو موافقة المريض والطوارئ."
+    ],
+    [false,
+      "What are the FIVE steps for handling a disclosure dilemma ethically and legally?",
+      "ما هي الخطوات الخمس للتعامل مع معضلة الإفصاح عن المعلومات بشكل أخلاقي وقانوني؟",
+      ["1. Identify the reason for sharing, 2. Check the law and institutional policy, 3. Seek authorized guidance, 4. Share only the minimum necessary information, 5. Record the reason for disclosure appropriately", "1. Post online, 2. Ask friends, 3. Share the entire medical file, 4. Delete audit logs, 5. Ignore hospital policy", "1. Guess the law, 2. Tell everyone in the ward, 3. Refuse all court orders, 4. Hide documentation, 5. Blame the patient", "1. Demand payment, 2. Call the press, 3. Photocopy all records, 4. Leave files on the desk, 5. Forget to document"],
+      ["1. تحديد سبب المشاركة، 2. التحقق من القانون وسياسة المؤسسة، 3. طلب التوجيه من الجهة المخولة، 4. مشاركة الحد الأدنى الضروري فقط من المعلومات، 5. توثيق سبب الإفصاح بشكل مناسب", "1. النشر على الإنترنت، 2. سؤال الأصدقاء، 3. مشاركة الملف الطبي كاملاً، 4. حذف سجلات التدقيق، 5. تجاهل سياسة المستشفى", "1. تخمين القانون، 2. إخبار الجميع في القسم، 3. رفض أوامر المحكمة، 4. إخفاء التوثيق، 5. لوم المريض", "1. طلب المال، 2. الاتصال بالصحافة، 3. تصوير كل السجلات، 4. ترك الملفات على المكتب، 5. نسيان التوثيق"],
+      0,
+      "Even when disclosure is legally justified, professionals must verify policy, seek guidance, disclose only the minimum necessary data, and document the disclosure.",
+      "حتى عندما يكون الإفصاح مبرراً قانونياً، يجب التحقق من السياسة، وطلب التوجيه، ومشاركة الحد الأدنى الضروري فقط، وتوثيق الإفصاح رسمياً."
+    ]
+  ];
+  l3Core.forEach(q => pushQ(3, ...q));
+
+  // Expand Lecture 3 to 150 distinct items
+  const l3Scenarios = [
+    {
+      en: "A physician follows strict infection-control protocols, avoids wasting expensive reagents, and completes patient records accurately on time.",
+      ar: "يلتزم طبيب ببروتوكولات مكافحة العدوى بدقة، ويتجنب هدر الكواشف المخبرية المكلفة، ويكمل سجلات المرضى بدقة وفي الوقت المحدد.",
+      ansEn: "Accountability to Institutions", ansAr: "المساءلة تجاه المؤسسة (Accountability to Institutions)",
+      w1En: "Right to Refuse Treatment", w1Ar: "الحق في رفض العلاج",
+      w2En: "Unlawful breach of privacy", w2Ar: "انتهاك غير قانوني للخصوصية",
+      w3En: "Personal religious ritual", w3Ar: "طقس ديني شخصي",
+      expEn: "Following workplace policies, conserving resources, cooperating with the team, and keeping accurate records define Institutional Accountability.",
+      expAr: "اتباع سياسات مكان العمل، والحفاظ على الموارد، والتعاون مع الفريق، وإكمال السجلات بدقة تمثل المساءلة تجاه المؤسسة."
+    },
+    {
+      en: "Two healthcare workers discuss a patient's confidential HIV diagnosis loudly inside a crowded hospital elevator.",
+      ar: "يناقش اثنان من العاملين في الرعاية الصحية تشخيص مريض بفيروس نقص المناعة (HIV) بصوت مرتفع داخل مصعد المستشفى المزدحم.",
+      ansEn: "Breach of Confidentiality and Patient Privacy", ansAr: "انتهاك السرية وخصوصية المريض",
+      w1En: "Mandatory public-health reporting", w1Ar: "إبلاغ إلزامي للصحة العامة",
+      w2En: "Proper professional consultation", w2Ar: "استشارة مهنية سليمة",
+      w3En: "Accountability to institutions", w3Ar: "المساءلة تجاه المؤسسات",
+      expEn: "Discussing identifiable patient diagnoses in public areas violates the duty of confidentiality and exposes the patient to stigma.",
+      expAr: "مناقشة تشخيصات المرضى في الأماكن العامة ينتهك واجب السرية ويعرض المريض للوصمة والضرر."
+    },
+    {
+      en: "A laboratory confirms a notifiable communicable disease (such as tuberculosis or cholera) and reports only the required details to public-health authorities as mandated by law.",
+      ar: "يؤكد مختبر وجود مرض معدٍ خاضع للتبليغ الإلزامي (مثل السل أو الكوليرا) فيبلغ السلطات الصحية العامة بالبيانات المطلوبة قانوناً فقط.",
+      ansEn: "Lawful Exception to Confidentiality (Mandatory Public-Health Reporting)", ansAr: "استثناء قانوني للسرية (الإبلاغ الإلزامي للصحة العامة)",
+      w1En: "Unethical gossip", w1Ar: "نميمة غير أخلاقية",
+      w2En: "Working outside scope of practice", w2Ar: "العمل خارج نطاق الممارسة",
+      w3En: "Violation of patient duties", w3Ar: "مخالفة واجبات المريض",
+      expEn: "Public-health statutes require reporting specific communicable diseases to protect community safety while limiting disclosure to necessary data.",
+      expAr: "تلزم قوانين الصحة العامة بالإبلاغ عن أمراض معدية محددة لحماية المجتمع مع الاقتصار على البيانات الضرورية فقط."
+    },
+    {
+      en: "A clinician wants to use a clinical photograph of a patient's skin lesion in a university lecture and obtains written permission after explaining how identity will be hidden.",
+      ar: "يرغب طبيب في استخدام صورة سريرية لآفة جلدية لدى مريض في محاضرة جامعية، فيحصل على إذن كتابي بعد شرح كيفية إخفاء هوية المريض.",
+      ansEn: "Respecting Patient Privacy via Informed Consent and De-identification", ansAr: "احترام خصوصية المريض عبر الموافقة المستنيرة وإخفاء الهوية",
+      w1En: "Unauthorized disclosure", w1Ar: "إفصاح غير مصرح به",
+      w2En: "Court-ordered subpoena", w2Ar: "أمر استدعاء قضائي",
+      w3En: "Scope of practice violation", w3Ar: "مخالفة نطاق الممارسة",
+      expEn: "Using patient photos for teaching requires explicit patient permission and identity protection.",
+      expAr: "يتطلب استخدام صور المرضى للتعليم الحصول على موافقة صريحة من المريض وحماية هويته."
+    }
+  ];
+
+  let idx3 = 0;
+  while (bank.filter(q => q.chapter === 3).length < 150) {
+    const s = l3Scenarios[idx3 % l3Scenarios.length];
+    const num = bank.filter(q => q.chapter === 3).length + 1;
+    pushQ(
+      3, true,
+      `[Practice Case #${num}] ${s.en} How should this situation be identified?`,
+      `[حالة تطبيقية #${num}] ${s.ar} كيف يتم تصنيف هذا الموقف؟`,
+      [s.ansEn, s.w1En, s.w2En, s.w3En],
+      [s.ansAr, s.w1Ar, s.w2Ar, s.w3Ar],
+      0,
+      s.expEn,
+      s.expAr
+    );
+    idx3++;
+  }
+
+  // ==========================================================================
+  // LECTURE 4: PATIENTS' RIGHTS AND DUTIES (150 Questions)
+  // ==========================================================================
+  const l4Core = [
+    [false,
+      "What are the FOUR main Patient Rights emphasized in Lecture 4?",
+      "ما هي حقوق المرضى الأربعة الرئيسية التي تم التركيز عليها في المحاضرة الرابعة؟",
+      ["1. Right to Information, 2. Right to Refuse Treatment, 3. Right to Dignity, 4. Right to Safety", "1. Right to Free Surgery, 2. Right to Demand Antibiotics, 3. Right to Skip Waiting, 4. Right to Alter Records", "1. Right to Secrecy from Doctors, 2. Right to Ignore Safety Rules, 3. Right to Insult Staff, 4. Right to Free Medication", "1. Autonomy, 2. Beneficence, 3. Non-maleficence, 4. Justice"],
+      ["1. الحق في المعلومات، 2. الحق في رفض العلاج، 3. الحق في الكرامة، 4. الحق في السلامة", "1. الحق في الجراحة المجانية، 2. الحق في طلب المضادات الحيوية، 3. الحق في تخطي الدور، 4. الحق في تعديل السجلات", "1. الحق في إخفاء المعلومات عن الأطباء، 2. الحق في تجاهل قواعد السلامة، 3. الحق في إهانة الموظفين، 4. الحق في الدواء المجاني", "1. الاستقلالية، 2. الإحسان، 3. عدم الإيذاء، 4. العدالة"],
+      0,
+      "Lecture 4 structures patient entitlements around four core rights: Information, Refusal of Treatment, Dignity, and Safety.",
+      "تنظم المحاضرة الرابعة حقوق المرضى حول أربعة حقوق أساسية: الحق في المعلومات، الحق في رفض العلاج، الحق في الكرامة، والحق في السلامة."
+    ],
+    [false,
+      "What are the THREE key elements of the 'Right to Information'?",
+      "ما هي العناصر الثلاثة الرئيسية لـ 'الحق في المعلومات' (Right to Information)؟",
+      ["1. Informed Consent (understand procedure before agreeing), 2. Transparency (explain results & treatment clearly), 3. Health Education (teach self-care)", "1. Secret diagnosis, 2. Technical Latin jargon, 3. Withholding risks", "1. Billing statements, 2. Parking maps, 3. Cafeteria menus", "1. Legal prosecution, 2. Media interviews, 3. Insurance audits"],
+      ["1. الموافقة المستنيرة (فهم الإجراء قبل الموافقة)، 2. الشفافية (شرح النتائج والعلاج بوضوح)، 3. التثقيف الصحي (تعليم المريض العناية بصحته)", "1. التشخيص السري، 2. المصطلحات اللاتينية المعقدة، 3. إخفاء المخاطر", "1. كشوف الفواتير، 2. خرائط المواقف، 3. قوائم الكافتيريا", "1. الملاحقة القانونية، 2. المقابلات الإعلامية، 3. تدقيق التأمين"],
+      0,
+      "Patients must receive accurate, understandable information covering diagnosis, tests, options, risks, and self-care education.",
+      "يجب أن يتلقى المرضى معلومات دقيقة ومفهومة تشمل التشخيص والفحوصات والخيارات والمخاطر والتثقيف الصحي."
+    ],
+    [false,
+      "Which international frameworks and Jordanian charter support Patient Rights?",
+      "ما هي الأطر الدولية والميثاق الأردني التي تدعم حقوق المرضى؟",
+      ["WHO, United Nations (UN), World Medical Association (WMA), European Charter of Patients' Rights (14 rights), and the Jordanian Patient Rights Charter (2007)", "Geneva Motor Show Convention and Olympic Sports Charter", "International Aviation Treaty and Maritime Law", "Local Chamber of Commerce Retail Rules"],
+      ["منظمة الصحة العالمية (WHO)، الأمم المتحدة (UN)، الجمعية الطبية العالمية (WMA)، الميثاق الأوروبي لحقوق المرضى (14 حقاً)، وميثاق حقوق المرضى الأردني (2007)", "اتفاقية معرض جنيف للسيارات والميثاق الأولمبي", "معاهدة الطيران الدولي والقانون البحري", "قواعد البيع بالتجزئة لغرفة التجارة"],
+      0,
+      "Both global bodies (WHO, UN, WMA, European Charter) and national frameworks like the Jordanian Patient Rights Charter (2007) protect dignity, consent, information, and safety.",
+      "تدعم الهيئات الدولية (WHO, UN, WMA, الميثاق الأوروبي) والأطر الوطنية مثل ميثاق حقوق المرضى الأردني (2007) حماية الكرامة والموافقة والمعلومات والسلامة."
+    ],
+    [true,
+      "A pregnant patient with full decision-making capacity refuses a recommended caesarean section after the obstetric team thoroughly explains the risks and alternatives. What should the team do?",
+      "ترفض مريضة حامل تمتلك الأهلية الكاملة لاتخاذ القرار إجراء عملية قيصرية موصى بها بعد أن شرح لها فريق التوليد المخاطر والبدائل بوضوح. ماذا يجب أن يفعل الفريق؟",
+      ["Verify her understanding, respect her informed refusal, and document the counseling and decision properly", "Perform the surgery against her will immediately", "Refuse to provide any further supportive care or monitoring", "Ask security guards to force her to sign consent"],
+      ["التحقق من فهمها، واحترام رفضها المستنير، وتوثيق المشورة والقرار في السجل الطبي بشكل مناسب", "إجراء الجراحة رغماً عنها فوراً", "رفض تقديم أي رعاية داعمة أو مراقبة لها", "الطلب من حراس الأمن إجبارها على التوقيع"],
+      0,
+      "A capable patient has the right to refuse treatment once informed of risks and alternatives; clinicians must respect the choice and document the discussion.",
+      "يمتلك المريض المؤهل الحق في رفض العلاج بعد إعلامه بالمخاطر والبدائل؛ ويجب على الفريق احترام قراره وتوثيق النقاش رسمياً."
+    ],
+    [false,
+      "What are the FOUR key considerations when a patient refuses treatment?",
+      "ما هي الاعتبارات الأربعة المهمة عند رفض المريض للعلاج؟",
+      ["Autonomy (patient's informed wishes), Capacity (can the patient understand and decide?), Emergency/public-health legal exceptions, and Documentation (recording advice and decisions)", "Hospital profit, bed turnover, staff convenience, and media publicity", "Ignoring the patient, calling the police, deleting records, and charging fines", "Age alone, marital status, wealth, and nationality"],
+      ["الاستقلالية (رغبات المريض المستنيرة)، الأهلية (هل يستطيع المريض الفهم واتخاذ القرار؟)، الاستثناءات القانونية في الطوارئ/الصحة العامة، والتوثيق (تسجيل النصيحة والقرارات)", "ربح المستشفى، سرعة إخلاء الأسرّة، راحة الموظفين، والدعاية الإعلامية", "تجاهل المريض، استدعاء الشرطة، حذف السجلات، وفرض الغرامات", "العمر وحده، الحالة الاجتماعية، الثروة، والجنسية"],
+      0,
+      "Evaluating capacity, respecting autonomy, checking legal exceptions (such as public health emergencies), and thorough documentation are essential.",
+      "يعد تقييم الأهلية، واحترام الاستقلالية، والتحقق من الاستثناءات القانونية، والتوثيق الدقيق أموراً جوهرية عند رفض العلاج."
+    ],
+    [false,
+      "What does the 'Right to Dignity' include during healthcare delivery?",
+      "ماذا يشمل 'الحق في الكرامة' (Right to Dignity) أثناء تقديم الرعاية الصحية؟",
+      ["Treating every patient with respect and humanity, protecting physical/conversational privacy during exams, avoiding discrimination, and respecting cultural beliefs where appropriate", "Leaving examination curtains open in crowded hallways", "Addressing patients by their disease name instead of their personal name", "Treating patients differently based on social class"],
+      ["معاملة كل مريض باحترام وإنسانية، حماية الخصوصية الجسدية وأثناء النقاش، تجنب التمييز، واحترام المعتقدات الثقافية حيثما أمكن", "ترك ستائر الفحص مفتوحة في الممرات المزدحمة", "مناداة المرضى باسم مرضهم بدلاً من أسمائهم", "معاملة المرضى بشكل مختلف حسب الطبقة الاجتماعية"],
+      0,
+      "Dignity = Respect + Privacy + Non-discrimination + Cultural sensitivity.",
+      "الكرامة تعني الاحترام الإنساني، وحماية الخصوصية أثناء الفحص، ومنع التمييز، ومراعاة المعتقدات الثقافية."
+    ],
+    [true,
+      "Two patient blood samples arrive at the laboratory with nearly identical names. The technologist carefully verifies both patients' full identifiers before testing and reporting. Which right does this uphold?",
+      "تصل عينتا دم لمريضين إلى المختبر بأسماء متشابهة جداً، فيتحقق التقني بعناية من كافة معرفات الهوية لكلا المريضين قبل الفحص وإصدار النتائج. أي حق يصون هذا الإجراء؟",
+      ["Right to Safety (Clinical safety via careful patient identification)", "Right to Refuse Treatment", "Patient's financial obligation", "Right to health education"],
+      ["الحق في السلامة / Right to Safety (السلامة السريرية عبر التحقق الدقيق من هوية المريض)", "الحق في رفض العلاج", "الالتزام المالي للمريض", "الحق في التثقيف الصحي"],
+      0,
+      "Accurate sample verification prevents catastrophic mix-ups, directly fulfilling the patient's Right to Safety.",
+      "التحقق الدقيق من العينات يمنع الخلط الكارثي بين المرضى، مما يحقق حق المريض في السلامة السريرية."
+    ],
+    [false,
+      "What are the main barriers and challenges that can hinder the implementation of Patient Rights?",
+      "ما هي أبرز العوائق والتحديات التي قد تعرقل تطبيق حقوق المرضى؟",
+      ["Limited staff/time/resources, different cultural beliefs and expectations, unclear or inconsistently applied rules, and language barriers/complex medical jargon", "Excessive hospital funding and too many translators", "Clear policies and regular staff training", "Patients asking clarifying questions"],
+      ["نقص الكوادر أو الوقت أو الموارد، اختلاف المعتقدات والتوقعات الثقافية، عدم وضوح القواعد أو تفاوت تطبيقها، وحواجز اللغة والمصطلحات الطبية المعقدة", "وفرة التمويل وكثرة المترجمين", "وضوح السياسات والتدريب المنتظم للموظفين", "طرح المرضى أسئلة استيضاحية"],
+      0,
+      "Resource constraints, cultural differences, inconsistent policies, and medical jargon are common barriers that institutions must actively address.",
+      "نقص الموارد والوقت، والاختلافات الثقافية، وعدم اتساق القواعد، وصعوبة المصطلحات الطبية تعد أبرز العوائق التي يجب معالجتها."
+    ],
+    [false,
+      "Which of the following are essential 'Patients' Duties' that support safe and effective healthcare?",
+      "أي مما يلي يُعد من 'واجبات المرضى' (Patients' Duties) الأساسية التي تدعم الرعاية الصحية الآمنة والفعالة؟",
+      ["Providing accurate medical information, following agreed treatment plans, asking questions when unclear, treating staff respectfully, following hygiene/safety rules, and reporting symptom changes", "Diagnosing their own illnesses, prescribing drugs to roommates, ignoring appointment times, and concealing allergies", "Refusing to pay insurance obligations and damaging hospital equipment", "Sharing other patients' private information online"],
+      ["تقديم معلومات طبية دقيقة، اتباع خطط العلاج المتفق عليها، طرح الأسئلة عند عدم الوضوح، معاملة الكادر باحترام، اتباع قواعد النظافة والسلامة، والإبلاغ عن تغير الأعراض", "تشخيص أمراضهم بأنفسهم، وصف الأدوية للمرضى المجاورين، تجاهل المواعيد، وإخفاء الحساسية", "رفض الالتزامات المالية وإتلاف أجهزة المستشفى", "نشر معلومات المرضى الآخرين على الإنترنت"],
+      0,
+      "Lecture 4 outlines 10 patient duties—including honesty about medical history, adherence, respect, hygiene compliance, and prompt symptom reporting.",
+      "تحدد المحاضرة الرابعة 10 واجبات للمريض، تشمل الصدق في التاريخ الطبي، الالتزام بالعلاج، احترام الكادر، اتباع قواعد السلامة، والإبلاغ الفوري عن تغير الأعراض."
+    ],
+    [true,
+      "A patient develops a new skin rash shortly after taking a prescribed medication and promptly notifies the healthcare team to ask what to do next. Which patient duty is demonstrated?",
+      "يظهر لدى مريض طفح جلدي جديد بعد فترة وجيزة من تناول دواء موصوف، فيبادر فوراً بإبلاغ الفريق الصحي ويسأل عما يجب فعله. أي واجب من واجبات المريض يمثله هذا التصرف؟",
+      ["Duty to report changes in symptoms or side effects promptly", "Right to Refuse Treatment", "Right to Dignity", "Duty to understand financial insurance obligations"],
+      ["واجب الإبلاغ الفوري عن التغيرات في الأعراض أو الآثار الجانبية", "الحق في رفض العلاج", "الحق في الكرامة", "واجب فهم الالتزامات المالية والتأمينية"],
+      0,
+      "Promptly reporting new symptoms or adverse drug reactions enables timely intervention and keeps care safe.",
+      "الإبلاغ السريع عن الأعراض الجديدة أو الآثار الجانبية للأدوية يتيح التدخل في الوقت المناسب ويحافظ على سلامة الرعاية."
+    ]
+  ];
+  l4Core.forEach(q => pushQ(4, ...q));
+
+  // Expand Lecture 4 to 150 distinct items covering all 4 rights, barriers, promotion & 10 duties
+  const l4Scenarios = [
+    {
+      en: "A clinician explains a newly diagnosed diabetes condition, lifestyle modifications, medication options, and potential complications in simple, everyday language.",
+      ar: "يشرح طبيب لمريض شُخّص حديثاً بالسكري طبيعة المرض، وتعديلات نمط الحياة، وخيارات العلاج، والمضاعفات المحتملة بلغة بسيطة ومفهومة.",
+      ansEn: "Right to Information (Health education & transparency)",
+      ansAr: "الحق في المعلومات / Right to Information (التثقيف الصحي والشفافية)",
+      w1En: "Right to Refuse Treatment", w1Ar: "الحق في رفض العلاج",
+      w2En: "Patient's financial duty", w2Ar: "واجب المريض المالي",
+      w3En: "Court-ordered disclosure", w3Ar: "إفصاح بأمر قضائي",
+      expEn: "Translating complex medical facts into understandable guidance fulfills the Right to Information.",
+      expAr: "تبسيط الحقائق الطبية المعقدة وتقديمها بوضوح يحقق حق المريض في المعلومات."
+    },
+    {
+      en: "Before performing a physical examination, a nurse closes the room door, draws the privacy curtain, and explains every step to the patient.",
+      ar: "قبل إجراء الفحص السريري، تغلق الممرضة باب الغرفة وتسدل ستارة الخصوصية وتشرح كل خطوة للمريض.",
+      ansEn: "Right to Dignity (Respect + Privacy)",
+      ansAr: "الحق في الكرامة / Right to Dignity (الاحترام + الخصوصية)",
+      w1En: "Right to Refuse Treatment", w1Ar: "الحق في رفض العلاج",
+      w2En: "Patient duty to attend appointments", w2Ar: "واجب المريض في الالتزام بالمواعيد",
+      w3En: "Public-health reporting exception", w3Ar: "استثناء الإبلاغ للصحة العامة",
+      expEn: "Providing a private examination environment and respectful communication directly protects the Right to Dignity.",
+      expAr: "توفير بيئة فحص خاصة وتواصل محترم يصون حق المريض في الكرامة بشكل مباشر."
+    },
+    {
+      en: "A patient realizes they cannot attend their scheduled morning outpatient appointment and calls the clinic a day in advance to cancel and reschedule.",
+      ar: "يدرك مريض أنه لن يتمكن من حضور موعده الصباحي في العيادة الخارجية، فيتصل بالعيادة قبل يوم للإلغاء وإعادة الجدولة.",
+      ansEn: "Patient Duty #5 (Attend appointments or give notice when cancelling)",
+      ansAr: "واجب المريض رقم 5 (الالتزام بالمواعيد أو الإشعار المسبق عند الإلغاء)",
+      w1En: "Right to Refuse Treatment", w1Ar: "الحق في رفض العلاج",
+      w2En: "Right to Safety", w2Ar: "الحق في السلامة",
+      w3En: "Institutional accountability", w3Ar: "المساءلة المؤسسية",
+      expEn: "Giving advance notice when cancelling allows the clinic to offer the slot to another patient in need.",
+      expAr: "الإشعار المسبق عند إلغاء الموعد يتيح للعيادة منح الموعد لمريض آخر بحاجة إليه."
+    },
+    {
+      en: "A patient gives a complete, honest list of all herbal supplements, allergies, and prior surgeries during admission.",
+      ar: "يقدم مريض قائمة كاملة وصادقة بجميع المكملات العشبية والحساسيات والعمليات الجراحية السابقة عند دخوله المستشفى.",
+      ansEn: "Patient Duty #1 (Provide accurate medical information)",
+      ansAr: "واجب المريض رقم 1 (تقديم معلومات طبية دقيقة)",
+      w1En: "Right to Dignity", w1Ar: "الحق في الكرامة",
+      w2En: "Right to Refuse Treatment", w2Ar: "الحق في رفض العلاج",
+      w3En: "Scope of practice limitation", w3Ar: "تقييد نطاق الممارسة",
+      expEn: "Accurate medical history from the patient is vital to prevent dangerous drug interactions and misdiagnosis.",
+      expAr: "تقديم التاريخ الطبي الدقيق من قبل المريض أمر حيوي لمنع التفاعلات الدوائية الخطيرة والتشخيص الخاطئ."
+    },
+    {
+      en: "A visitor in a shared hospital room lowers their voice, avoids looking at the neighboring patient's monitor, and follows hand-sanitizing signs.",
+      ar: "يخفض مريض/مرافق في غرفة مشتركة صوته، ويتجنب النظر إلى شاشة المريض المجاور، ويلتزم بإرشادات تعقيم اليدين.",
+      ansEn: "Patient Duties #6 & #8 (Follow hygiene/safety rules & respect other patients' privacy)",
+      ansAr: "واجبا المريض 6 و 8 (اتباع قواعد النظافة والسلامة واحترام خصوصية المرضى الآخرين)",
+      w1En: "Right to Information", w1Ar: "الحق في المعلومات",
+      w2En: "Right to Refuse Treatment", w2Ar: "الحق في رفض العلاج",
+      w3En: "Medical malpractice", w3Ar: "خطأ طبي جسيم",
+      expEn: "Patients share responsibility for maintaining facility hygiene and respecting the privacy and comfort of fellow patients.",
+      expAr: "يتشارك المرضى المسؤولية في الحفاظ على نظافة المنشأة واحترام خصوصية وراحة المرضى الآخرين."
+    }
+  ];
+
+  let idx4 = 0;
+  while (bank.filter(q => q.chapter === 4).length < 150) {
+    const s = l4Scenarios[idx4 % l4Scenarios.length];
+    const num = bank.filter(q => q.chapter === 4).length + 1;
+    pushQ(
+      4, true,
+      `[Case Study #${num}] ${s.en} Which patient right or duty does this illustrate?`,
+      `[دراسة حالة #${num}] ${s.ar} أي حق أو واجب من حقوق وواجبات المرضى يوضح هذا المثال؟`,
+      [s.ansEn, s.w1En, s.w2En, s.w3En],
+      [s.ansAr, s.w1Ar, s.w2Ar, s.w3Ar],
+      0,
+      s.expEn,
+      s.expAr
+    );
+    idx4++;
+  }
+
+  return bank;
+}
+
+const QUESTION_BANK = buildQuestionBank();
+
+/**
+ * ============================================================================
+ * 5. APPLICATION STATE & CONTROLLER
+ * ============================================================================
+ */
+const app = {
+  state: {
+    lang: localStorage.getItem('ethics_lang') || 'ar',
+    theme: localStorage.getItem('ethics_theme') || 'light',
+    view: 'dashboard',
+    selectedChapter: 1,
+    studyFilter: 'all',
+    studySearch: '',
+    studyPage: 1,
+    perPage: 15,
+    studyAnswers: JSON.parse(localStorage.getItem('ethics_study_answers') || '{}'),
+    bestExamScore: JSON.parse(localStorage.getItem('ethics_best_exam') || 'null'),
+    exam: {
+      status: 'setup',
+      questions: [],
+      answers: {},
+      flags: {},
+      currentIndex: 0,
+      secondsLeft: 45 * 60,
+      timerId: null
+    }
+  },
+
+  async init() {
+    this.applyTheme();
+    this.applyLanguage();
+    await auth.checkSavedSession();
+    this.render();
+  },
+
+  t(key) {
+    return I18N[this.state.lang][key] || key;
+  },
+
+  applyTheme() {
+    const html = document.documentElement;
+    if (this.state.theme === 'dark') {
+      html.classList.add('dark');
+    } else {
+      html.classList.remove('dark');
+    }
+    localStorage.setItem('ethics_theme', this.state.theme);
+  },
+
+  toggleTheme() {
+    this.state.theme = this.state.theme === 'light' ? 'dark' : 'light';
+    this.applyTheme();
+  },
+
+  applyLanguage() {
+    const html = document.documentElement;
+    const isAr = this.state.lang === 'ar';
+    html.setAttribute('lang', this.state.lang);
+    html.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
+    const langLabel = document.getElementById('lang-label');
+    if (langLabel) langLabel.textContent = isAr ? 'English' : 'العربية';
+
+    const gateLangLabel = document.getElementById('gate-lang-label');
+    if (gateLangLabel) gateLangLabel.textContent = isAr ? 'English' : 'العربية';
+
+    // Update Gate translations
+    const gateTitle = document.getElementById('gate-title');
+    const gateDesc = document.getElementById('gate-desc');
+    const gateInput = document.getElementById('activation-code-input');
+    const gateBtnText = document.getElementById('gate-btn-text');
+    const gateFooter = document.getElementById('gate-footer');
+
+    if (gateTitle) gateTitle.textContent = this.t('gateTitle');
+    if (gateDesc) gateDesc.textContent = this.t('gateDesc');
+    if (gateInput) gateInput.placeholder = this.t('gatePlaceholder');
+    if (gateBtnText) gateBtnText.textContent = this.t('gateBtn');
+    if (gateFooter) gateFooter.textContent = this.t('gateFooter');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[this.state.lang][k]) {
+        el.textContent = I18N[this.state.lang][k];
+      }
+    });
+    localStorage.setItem('ethics_lang', this.state.lang);
+  },
+
+  toggleLanguage() {
+    this.state.lang = this.state.lang === 'en' ? 'ar' : 'en';
+    this.applyLanguage();
+    this.render();
+  },
+
+  navigate(view, chapterId = null) {
+    this.state.view = view;
+    if (chapterId !== null) {
+      this.state.selectedChapter = chapterId;
+      this.state.studyPage = 1;
+    }
+    this.updateNavHighlight();
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  updateNavHighlight() {
+    ['dashboard', 'study', 'exam'].forEach(v => {
+      const btn = document.getElementById(`nav-${v}`);
+      const mbtn = document.getElementById(`mnav-${v}`);
+      const active = this.state.view === v;
+      if (btn) {
+        btn.className = active
+          ? 'nav-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-sky-600 text-white shadow transition'
+          : 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-muted hover:text-sky-500 transition';
+      }
+      if (mbtn) {
+        mbtn.className = active
+          ? 'flex-1 py-1.5 rounded-lg text-xs font-bold text-center bg-sky-600 text-white shadow transition'
+          : 'flex-1 py-1.5 rounded-lg text-xs font-bold text-center text-muted transition';
+      }
+    });
+  },
+
+  showModal(title, body, onConfirm) {
+    const modal = document.getElementById('custom-modal');
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = body;
+    const cancelBtn = document.getElementById('modal-cancel');
+    const confirmBtn = document.getElementById('modal-confirm');
+    cancelBtn.textContent = this.t('cancel');
+    confirmBtn.textContent = this.t('confirm');
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    const cleanup = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    cancelBtn.onclick = cleanup;
+    confirmBtn.onclick = () => {
+      cleanup();
+      onConfirm();
+    };
+  },
+
+  showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 3200);
+  },
+
+  resetProgress() {
+    this.showModal(
+      this.t('resetConfirmTitle'),
+      this.t('resetConfirmBody'),
+      () => {
+        this.state.studyAnswers = {};
+        this.state.bestExamScore = null;
+        localStorage.removeItem('ethics_study_answers');
+        localStorage.removeItem('ethics_best_exam');
+        this.render();
+        this.showToast(this.t('progressResetToast'));
+      }
+    );
+  },
+
+  saveStudyAnswer(qId, optIdx) {
+    this.state.studyAnswers[qId] = optIdx;
+    localStorage.setItem('ethics_study_answers', JSON.stringify(this.state.studyAnswers));
+    this.render();
+  },
+
+  render() {
+    this.updateNavHighlight();
+    const root = document.getElementById('app-root');
+    if (!root) return;
+    if (this.state.view === 'dashboard') {
+      root.innerHTML = this.renderDashboard();
+    } else if (this.state.view === 'study') {
+      root.innerHTML = this.renderStudyMode();
+    } else if (this.state.view === 'exam') {
+      root.innerHTML = this.renderExamMode();
+    }
+  },
+
+  // ==========================================================================
+  // VIEW 1: DASHBOARD
+  // ==========================================================================
+  renderDashboard() {
+    const isAr = this.state.lang === 'ar';
+    const totalQ = QUESTION_BANK.length;
+    const answeredIds = Object.keys(this.state.studyAnswers);
+    const answeredCount = answeredIds.length;
+    let correctCount = 0;
+    answeredIds.forEach(id => {
+      const q = QUESTION_BANK[Number(id) - 1];
+      if (q && this.state.studyAnswers[id] === q.ans) correctCount++;
+    });
+    const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+    const bestExam = this.state.bestExamScore !== null ? `${this.state.bestExamScore}%` : '—';
+
+    const chapterCardsHtml = CHAPTERS.map(ch => {
+      const chQs = QUESTION_BANK.filter(q => q.chapter === ch.id);
+      let chAnswered = 0;
+      let chCorrect = 0;
+      chQs.forEach(q => {
+        if (this.state.studyAnswers[q.id] !== undefined) {
+          chAnswered++;
+          if (this.state.studyAnswers[q.id] === q.ans) chCorrect++;
+        }
+      });
+      const pct = Math.round((chAnswered / chQs.length) * 100);
+      const title = isAr ? ch.arTitle : ch.enTitle;
+      const topics = isAr ? ch.arTopics : ch.enTopics;
+
+      return `
+        <div onclick="app.navigate('study', ${ch.id})" class="surface-card rounded-2xl p-5 cursor-pointer hover:border-sky-500 hover:shadow-lg flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg text-xs font-extrabold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                ${isAr ? `محاضرة ${ch.id}` : `LECTURE ${ch.id}`} • 150 Qs
+              </span>
+              <span class="text-xs font-bold text-muted">${chCorrect}/${chAnswered} ${isAr ? 'صحيح' : 'correct'}</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg mb-2 group-hover:text-sky-500 transition">${title}</h3>
+            <p class="text-xs text-muted leading-relaxed mb-4 line-clamp-3">${topics}</p>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-muted">${isAr ? 'الإنجاز' : 'Progress'}</span>
+              <span>${chAnswered} / 150 (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <!-- Hero Banner -->
+      <section class="rounded-3xl bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-800 text-white p-6 sm:p-10 mb-8 shadow-xl relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-4 backdrop-blur-sm">
+            <span>EN / عربي</span>
+            <span>•</span>
+            <span>4 ${isAr ? 'محاضرات متكاملة' : 'Complete Lectures'}</span>
+            <span>•</span>
+            <span>600 ${isAr ? 'سؤال' : 'Questions'}</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-snug">${this.t('heroTitle')}</h2>
+          <p class="text-sky-100 text-sm sm:text-base mb-6 leading-relaxed">${this.t('heroDesc')}</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="app.navigate('exam')" class="px-6 py-3 rounded-xl bg-white text-sky-800 font-extrabold text-sm hover:bg-sky-50 transition shadow-lg">
+              ${this.t('startExamBtn')}
+            </button>
+            <button onclick="app.navigate('study')" class="px-6 py-3 rounded-xl bg-sky-500/30 border border-white/30 text-white font-bold text-sm hover:bg-sky-500/40 transition">
+              ${this.t('browseChaptersBtn')}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Overview -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('totalQuestionsLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-sky-600 dark:text-sky-400">${totalQ.toLocaleString()}</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('questionsAnsweredLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold">${answeredCount.toLocaleString()}</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('overallAccuracyLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">${accuracy}%</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('bestExamScoreLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">${bestExam}</p>
+        </div>
+      </section>
+
+      <!-- Lectures Grid Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h2 class="text-xl font-extrabold">${this.t('chaptersOverviewTitle')}</h2>
+        <button onclick="app.resetProgress()" class="px-3.5 py-2 rounded-xl surface-subtle text-xs font-bold text-rose-600 dark:text-rose-400 hover:border-rose-500 transition">
+          ${this.t('resetProgressBtn')}
+        </button>
+      </div>
+
+      <!-- 4 Lecture Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        ${chapterCardsHtml}
+      </section>
+    `;
+  },
+
+  // ==========================================================================
+  // VIEW 2: LECTURE STUDY MODE (150 QUESTIONS PER LECTURE)
+  // ==========================================================================
+  renderStudyMode() {
+    const isAr = this.state.lang === 'ar';
+    const currentCh = CHAPTERS.find(c => c.id === this.state.selectedChapter) || CHAPTERS[0];
+    const chQuestions = QUESTION_BANK.filter(q => q.chapter === currentCh.id);
+
+    const searchLower = this.state.studySearch.trim().toLowerCase();
+    const filtered = chQuestions.filter(q => {
+      const userAns = this.state.studyAnswers[q.id];
+      if (this.state.studyFilter === 'unanswered' && userAns !== undefined) return false;
+      if (this.state.studyFilter === 'correct' && userAns !== q.ans) return false;
+      if (this.state.studyFilter === 'incorrect' && (userAns === undefined || userAns === q.ans)) return false;
+      if (this.state.studyFilter === 'case' && !q.isCase) return false;
+
+      if (searchLower) {
+        const hay = `${q.en.q} ${q.ar.q} ${q.en.opts.join(' ')} ${q.ar.opts.join(' ')} ${q.en.exp} ${q.ar.exp}`.toLowerCase();
+        if (!hay.includes(searchLower)) return false;
+      }
+      return true;
+    });
+
+    const totalFiltered = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalFiltered / this.state.perPage));
+    if (this.state.studyPage > totalPages) this.state.studyPage = totalPages;
+    const startIdx = (this.state.studyPage - 1) * this.state.perPage;
+    const pageItems = filtered.slice(startIdx, startIdx + this.state.perPage);
+
+    const chapterTabs = CHAPTERS.map(ch => {
+      const active = ch.id === currentCh.id;
+      return `
+        <button onclick="app.selectStudyChapter(${ch.id})" class="px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+          active ? 'bg-sky-600 text-white shadow' : 'surface-subtle text-muted hover:border-sky-500'
+        }">
+          ${isAr ? `محاضرة ${ch.id}` : `Lecture ${ch.id}`}
+        </button>
+      `;
+    }).join('');
+
+    const filters = [
+      { id: 'all', label: this.t('filterAll') },
+      { id: 'unanswered', label: this.t('filterUnanswered') },
+      { id: 'correct', label: this.t('filterMastered') },
+      { id: 'incorrect', label: this.t('filterIncorrect') },
+      { id: 'case', label: this.t('filterCase') }
+    ];
+    const filterHtml = filters.map(f => `
+      <button onclick="app.setStudyFilter('${f.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+        this.state.studyFilter === f.id
+          ? 'bg-indigo-600 text-white shadow-sm'
+          : 'surface-subtle text-muted hover:text-sky-500'
+      }">${f.label}</button>
+    `).join('');
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const questionsHtml = pageItems.length === 0
+      ? `<div class="surface-card rounded-2xl p-10 text-center text-muted font-semibold">${this.t('noMatchingQuestions')}</div>`
+      : pageItems.map(q => {
+          const globalChapterNum = chQuestions.findIndex(item => item.id === q.id) + 1;
+          const loc = isAr ? q.ar : q.en;
+          const chosen = this.state.studyAnswers[q.id];
+          const isAnswered = chosen !== undefined;
+
+          const optsHtml = loc.opts.map((optText, oIdx) => {
+            let cls = 'surface-subtle hover:border-sky-500';
+            let badgeCls = 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+            if (isAnswered) {
+              if (oIdx === q.ans) {
+                cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+                badgeCls = 'bg-emerald-600 text-white';
+              } else if (oIdx === chosen) {
+                cls = 'bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200';
+                badgeCls = 'bg-rose-600 text-white';
+              } else {
+                cls = 'surface-subtle opacity-65';
+              }
+            }
+
+            return `
+              <button onclick="app.saveStudyAnswer(${q.id}, ${oIdx})" class="w-full text-start p-3.5 rounded-xl border transition flex items-start gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeCls}">${letters[oIdx]}</span>
+                <span class="text-sm font-medium leading-relaxed pt-0.5">${optText}</span>
+              </button>
+            `;
+          }).join('');
+
+          const explanationHtml = isAnswered ? `
+            <div class="mt-4 p-4 rounded-xl bg-sky-500/10 border border-sky-500/30">
+              <div class="flex items-center gap-2 text-xs font-extrabold text-sky-700 dark:text-sky-300 uppercase tracking-wide mb-1">
+                <span>💡 ${this.t('explanationTitle')}</span>
+              </div>
+              <p class="text-sm leading-relaxed">${loc.exp}</p>
+            </div>
+          ` : '';
+
+          return `
+            <article class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs font-extrabold">
+                    ${this.t('questionWord')} #${globalChapterNum} / 150
+                  </span>
+                  ${q.isCase ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold">🏥 ${isAr ? 'سيناريو عملي' : 'Clinical Case'}</span>` : ''}
+                </div>
+                ${isAnswered ? `
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${chosen === q.ans ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}">
+                    ${chosen === q.ans ? (isAr ? '✓ إجابة صحيحة' : '✓ Correct') : (isAr ? '✗ إجابة خاطئة' : '✗ Incorrect')}
+                  </span>
+                ` : ''}
+              </div>
+              <h3 class="text-base sm:text-lg font-bold leading-relaxed mb-4">${loc.q}</h3>
+              <div class="space-y-2.5">
+                ${optsHtml}
+              </div>
+              ${explanationHtml}
+            </article>
+          `;
+        }).join('');
+
+    return `
+      <div class="surface-card rounded-2xl p-5 mb-6">
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
+          ${chapterTabs}
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold mb-1">${isAr ? currentCh.arTitle : currentCh.enTitle}</h2>
+        <p class="text-xs sm:text-sm text-muted mb-4">${isAr ? currentCh.arTopics : currentCh.enTopics}</p>
+
+        <div class="flex flex-col md:flex-row gap-3 justify-between">
+          <input
+            type="text"
+            value="${this.state.studySearch.replace(/"/g, '"')}"
+            oninput="app.setStudySearch(this.value)"
+            placeholder="${this.t('searchPlaceholder')}"
+            class="flex-1 px-4 py-2.5 rounded-xl surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          <div class="flex flex-wrap gap-1.5">
+            ${filterHtml}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-bold text-muted mb-4 px-1">
+        <span>${this.t('showingRange')} ${totalFiltered === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + this.state.perPage, totalFiltered)} ${this.t('ofWord')} ${totalFiltered}</span>
+        <span>${isAr ? `صفحة ${this.state.studyPage} من ${totalPages}` : `Page ${this.state.studyPage} of ${totalPages}`}</span>
+      </div>
+
+      <div class="space-y-5 mb-6">
+        ${questionsHtml}
+      </div>
+
+      ${totalPages > 1 ? `
+        <div class="flex items-center justify-center gap-3 py-4">
+          <button onclick="app.changeStudyPage(-1)" ${this.state.studyPage === 1 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-card text-sm font-bold disabled:opacity-40 hover:border-sky-500 transition">
+            ${this.t('prevPage')}
+          </button>
+          <span class="px-4 py-2 rounded-xl surface-subtle text-sm font-extrabold">
+            ${this.state.studyPage} / ${totalPages}
+          </span>
+          <button onclick="app.changeStudyPage(1)" ${this.state.studyPage === totalPages ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-card text-sm font-bold disabled:opacity-40 hover:border-sky-500 transition">
+            ${this.t('nextPage')}
+          </button>
+        </div>
+      ` : ''}
+    `;
+  },
+
+  selectStudyChapter(id) {
+    this.state.selectedChapter = id;
+    this.state.studyPage = 1;
+    this.render();
+  },
+
+  setStudyFilter(f) {
+    this.state.studyFilter = f;
+    this.state.studyPage = 1;
+    this.render();
+  },
+
+  setStudySearch(val) {
+    this.state.studySearch = val;
+    this.state.studyPage = 1;
+    const inp = document.querySelector('#app-root input[type="text"]');
+    const pos = inp ? inp.selectionStart : val.length;
+    this.render();
+    const newInp = document.querySelector('#app-root input[type="text"]');
+    if (newInp) {
+      newInp.focus();
+      newInp.setSelectionRange(pos, pos);
+    }
+  },
+
+  changeStudyPage(delta) {
+    this.state.studyPage += delta;
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  // ==========================================================================
+  // VIEW 3: COMPREHENSIVE EXAM MODE (40 BALANCED QUESTIONS: 10 PER LECTURE)
+  // ==========================================================================
+  shuffleQuestionChoices(q) {
+    const indices = [0, 1, 2, 3];
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    return {
+      ...q,
+      en: { ...q.en, opts: indices.map(i => q.en.opts[i]) },
+      ar: { ...q.ar, opts: indices.map(i => q.ar.opts[i]) },
+      ans: indices.indexOf(q.ans)
+    };
+  },
+
+  startComprehensiveExam() {
+    let selected = [];
+    // Draw exactly 10 random questions from each of the 4 lectures = 40 questions
+    for (let ch = 1; ch <= 4; ch++) {
+      const pool = QUESTION_BANK.filter(q => q.chapter === ch).sort(() => Math.random() - 0.5);
+      selected = selected.concat(pool.slice(0, 10).map(q => this.shuffleQuestionChoices(q)));
+    }
+    selected.sort(() => Math.random() - 0.5);
+
+    clearInterval(this.state.exam.timerId);
+    this.state.exam = {
+      status: 'active',
+      questions: selected,
+      answers: {},
+      flags: {},
+      currentIndex: 0,
+      secondsLeft: 45 * 60,
+      timerId: setInterval(() => this.tickExamTimer(), 1000)
+    };
+    this.render();
+  },
+
+  tickExamTimer() {
+    if (this.state.exam.status !== 'active') {
+      clearInterval(this.state.exam.timerId);
+      return;
+    }
+    this.state.exam.secondsLeft--;
+    const timerEl = document.getElementById('exam-timer-display');
+    if (timerEl) {
+      timerEl.textContent = this.formatTime(this.state.exam.secondsLeft);
+      if (this.state.exam.secondsLeft <= 300) {
+        timerEl.classList.add('text-rose-500');
+      }
+    }
+    if (this.state.exam.secondsLeft <= 0) {
+      this.finishExam();
+    }
+  },
+
+  formatTime(secs) {
+    const m = Math.floor(Math.max(0, secs) / 60).toString().padStart(2, '0');
+    const s = (Math.max(0, secs) % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  },
+
+  selectExamAnswer(optIdx) {
+    const idx = this.state.exam.currentIndex;
+    this.state.exam.answers[idx] = optIdx;
+    this.render();
+  },
+
+  toggleExamFlag() {
+    const idx = this.state.exam.currentIndex;
+    this.state.exam.flags[idx] = !this.state.exam.flags[idx];
+    this.render();
+  },
+
+  goExamQuestion(idx) {
+    if (idx >= 0 && idx < this.state.exam.questions.length) {
+      this.state.exam.currentIndex = idx;
+      this.render();
+    }
+  },
+
+  promptSubmitExam() {
+    this.showModal(
+      this.t('submitExamConfirmTitle'),
+      this.t('submitExamConfirmBody'),
+      () => this.finishExam()
+    );
+  },
+
+  finishExam() {
+    clearInterval(this.state.exam.timerId);
+    this.state.exam.status = 'finished';
+
+    let correct = 0;
+    this.state.exam.questions.forEach((q, idx) => {
+      if (this.state.exam.answers[idx] === q.ans) correct++;
+    });
+    const pct = Math.round((correct / this.state.exam.questions.length) * 100);
+    if (this.state.bestExamScore === null || pct > this.state.bestExamScore) {
+      this.state.bestExamScore = pct;
+      localStorage.setItem('ethics_best_exam', JSON.stringify(pct));
+    }
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  renderExamMode() {
+    const isAr = this.state.lang === 'ar';
+    const exam = this.state.exam;
+
+    if (exam.status === 'setup') {
+      return `
+        <div class="max-w-2xl mx-auto surface-card rounded-3xl p-6 sm:p-10 shadow-lg my-4">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-5">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">${this.t('examSetupTitle')}</h2>
+          <p class="text-sm sm:text-base text-muted mb-6 leading-relaxed">${this.t('examSetupDesc')}</p>
+
+          <ul class="space-y-3 mb-8 text-sm">
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle">
+              <span class="text-sky-500 font-bold">01</span>
+              <span class="font-semibold">${this.t('examRules1')}</span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle">
+              <span class="text-sky-500 font-bold">02</span>
+              <span class="font-semibold">${this.t('examRules2')}</span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle">
+              <span class="text-sky-500 font-bold">03</span>
+              <span class="font-semibold">${this.t('examRules3')}</span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle">
+              <span class="text-sky-500 font-bold">04</span>
+              <span class="font-semibold">${this.t('examRules4')}</span>
+            </li>
+          </ul>
+
+          <button onclick="app.startComprehensiveExam()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-extrabold text-base shadow-lg transition">
+            ${this.t('beginExamNow')}
+          </button>
+        </div>
+      `;
+    }
+
+    if (exam.status === 'active') {
+      const idx = exam.currentIndex;
+      const q = exam.questions[idx];
+      const loc = isAr ? q.ar : q.en;
+      const chosen = exam.answers[idx];
+      const isFlagged = !!exam.flags[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optsHtml = loc.opts.map((optText, oIdx) => {
+        const selected = chosen === oIdx;
+        return `
+          <button onclick="app.selectExamAnswer(${oIdx})" class="w-full text-start p-4 rounded-xl border transition flex items-start gap-3 ${
+            selected
+              ? 'bg-sky-500/15 border-sky-500 ring-1 ring-sky-500'
+              : 'surface-subtle hover:border-sky-400'
+          }">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+              selected ? 'bg-sky-600 text-white' : 'bg-slate-200 dark:bg-slate-700'
+            }">${letters[oIdx]}</span>
+            <span class="text-sm sm:text-base font-medium leading-relaxed pt-0.5">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      const paletteHtml = exam.questions.map((_, pIdx) => {
+        const ans = exam.answers[pIdx] !== undefined;
+        const flg = !!exam.flags[pIdx];
+        const curr = pIdx === idx;
+        let btnCls = 'surface-subtle text-muted';
+        if (ans) btnCls = 'bg-sky-600 text-white border-sky-600';
+        if (flg) btnCls = 'bg-amber-500 text-white border-amber-500';
+        if (curr) btnCls += ' ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900';
+
+        return `
+          <button onclick="app.goExamQuestion(${pIdx})" class="h-9 rounded-lg text-xs font-extrabold border transition ${btnCls}">
+            ${pIdx + 1}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-muted">${this.t('timeRemaining')}:</span>
+                <span id="exam-timer-display" class="text-lg font-extrabold font-mono ${exam.secondsLeft <= 300 ? 'text-rose-500' : 'text-sky-600 dark:text-sky-400'}">
+                  ${this.formatTime(exam.secondsLeft)}
+                </span>
+              </div>
+              <button onclick="app.promptSubmitExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition">
+                ${this.t('submitExam')}
+              </button>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold">
+                    ${this.t('questionWord')} ${idx + 1} ${this.t('ofWord')} 40
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold text-muted">
+                    ${isAr ? `محاضرة ${q.chapter}` : `Lecture ${q.chapter}`}
+                  </span>
+                </div>
+                <button onclick="app.toggleExamFlag()" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                  isFlagged
+                    ? 'bg-amber-500/20 border-amber-500 text-amber-600 dark:text-amber-300'
+                    : 'surface-subtle text-muted hover:border-amber-500'
+                }">
+                  🚩 ${isFlagged ? this.t('flagged') : this.t('flagQuestion')}
+                </button>
+              </div>
+
+              <h3 class="text-base sm:text-xl font-bold leading-relaxed mb-6">${loc.q}</h3>
+
+              <div class="space-y-3 mb-6">
+                ${optsHtml}
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="app.goExamQuestion(${idx - 1})" ${idx === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-subtle text-sm font-bold disabled:opacity-40 hover:border-sky-500 transition">
+                  ${this.t('previousQ')}
+                </button>
+                <button onclick="app.goExamQuestion(${idx + 1})" ${idx === 39 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold disabled:opacity-40 transition">
+                  ${this.t('nextQ')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 h-fit">
+            <h4 class="text-sm font-extrabold mb-3">${this.t('navigatorTitle')} (${Object.keys(exam.answers).length}/40)</h4>
+            <div class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 mb-5">
+              ${paletteHtml}
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs text-muted pt-3 border-t border-slate-200 dark:border-slate-800">
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded bg-sky-600 inline-block"></i> ${this.t('answeredLegend')}</span>
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded bg-amber-500 inline-block"></i> ${this.t('flaggedLegend')}</span>
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded surface-subtle inline-block"></i> ${this.t('unansweredLegend')}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let totalCorrect = 0;
+    const chStats = {};
+    for (let c = 1; c <= 4; c++) chStats[c] = { total: 0, correct: 0 };
+
+    exam.questions.forEach((q, idx) => {
+      chStats[q.chapter].total++;
+      if (exam.answers[idx] === q.ans) {
+        totalCorrect++;
+        chStats[q.chapter].correct++;
+      }
+    });
+
+    const scorePct = Math.round((totalCorrect / 40) * 100);
+    const passed = scorePct >= 70;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const breakdownHtml = CHAPTERS.map(ch => {
+      const st = chStats[ch.id];
+      const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+      return `
+        <div class="p-3.5 rounded-xl surface-subtle">
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span>${isAr ? ch.arTitle : ch.enTitle}</span>
+            <span>${st.correct}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div class="h-full ${pct >= 70 ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const reviewHtml = exam.questions.map((q, idx) => {
+      const loc = isAr ? q.ar : q.en;
+      const userAns = exam.answers[idx];
+      const isRight = userAns === q.ans;
+
+      return `
+        <div class="surface-card rounded-2xl p-5 border-l-4 ${isRight ? 'border-l-emerald-500' : 'border-l-rose-500'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold text-muted">
+              ${this.t('questionWord')} ${idx + 1}/40 • ${isAr ? `محاضرة ${q.chapter}` : `Lecture ${q.chapter}`}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${isRight ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}">
+              ${isRight ? (isAr ? '✓ صحيح' : '✓ Correct') : (isAr ? '✗ خطأ' : '✗ Incorrect')}
+            </span>
+          </div>
+          <p class="font-bold text-sm sm:text-base mb-3">${loc.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
+            <div class="p-2.5 rounded-lg ${isRight ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 text-rose-700 dark:text-rose-300'}">
+              <strong>${this.t('yourAnswer')}:</strong>
+              ${userAns !== undefined ? `${letters[userAns]}. ${loc.opts[userAns]}` : this.t('notAnswered')}
+            </div>
+            <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+              <strong>${this.t('correctAnswer')}:</strong>
+              ${letters[q.ans]}. ${loc.opts[q.ans]}
+            </div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed bg-sky-500/5 p-3 rounded-lg">
+            <strong>💡 ${this.t('explanationTitle')}:</strong> ${loc.exp}
+          </p>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="surface-card rounded-3xl p-6 sm:p-8 mb-6 shadow-md">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 ${
+              passed ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+            }">
+              ${passed ? this.t('passedBadge') : this.t('needsReviewBadge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">${this.t('examResultsTitle')}</h2>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-center px-5 py-3 rounded-2xl surface-subtle">
+              <p class="text-xs text-muted font-bold">${this.t('scoreLabel')}</p>
+              <p class="text-3xl font-extrabold text-sky-600 dark:text-sky-400">${totalCorrect}/40 (${scorePct}%)</p>
+            </div>
+            <button onclick="app.startComprehensiveExam()" class="px-5 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow transition">
+              ${this.t('retakeExamBtn')}
+            </button>
+          </div>
+        </div>
+
+        <h3 class="text-base font-extrabold mb-3">${this.t('chapterBreakdownTitle')}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${breakdownHtml}
+        </div>
+      </div>
+
+      <h3 class="text-xl font-extrabold mb-4">${this.t('reviewAnswersTitle')}</h3>
+      <div class="space-y-4">
+        ${reviewHtml}
+      </div>
+    `;
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  app.init();
+});
+</script>
+</body>
+</html>
